@@ -1,0 +1,6 @@
+{
+  "name": "Ckriecs Studio Analysis",
+  "description": "Plataforma de análisis, fichas técnicas con búsqueda en internet y reseñas comunitarias para videojuegos, películas, series, libros, tiendas, restaurantes y páginas web, con sincronización en tiempo real en tu cuenta Google e instalación multiplataforma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
