@@ -22,9 +22,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         type="button"
         onClick={install}
         title="Instalar Cisteks Studio Analysis como App en este dispositivo"
-        className="btn-steam-green flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded text-xs font-extrabold uppercase tracking-wider shadow cursor-pointer"
+        className="btn-steam-green min-h-[42px] flex items-center justify-center gap-1.5 px-3 py-2 rounded text-xs font-extrabold uppercase tracking-wider shadow cursor-pointer whitespace-nowrap"
       >
-        <Download className="w-4 h-4" />
+        <Download className="w-4 h-4 shrink-0" />
         <span className={compact ? 'hidden sm:inline' : ''}>Instalar App</span>
       </button>
     );
@@ -37,23 +37,24 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           type="button"
           onClick={() => setShowIOSGuide(true)}
           title="Instalar en iPhone o iPad"
-          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/40 transition cursor-pointer"
+          className="min-h-[42px] flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/40 transition cursor-pointer whitespace-nowrap"
         >
-          <Smartphone className="w-4 h-4" />
+          <Smartphone className="w-4 h-4 shrink-0" />
           <span className={compact ? 'hidden sm:inline' : ''}>Instalar iOS</span>
         </button>
 
         {showIOSGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4">
-            <div className="w-full max-w-sm rounded-xl bg-steam-topbar border border-steam-blue/40 p-6 shadow-2xl space-y-4 animate-modal">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="w-full max-w-sm rounded-xl bg-steam-topbar border border-steam-blue/40 p-5 sm:p-6 shadow-2xl space-y-4 animate-modal max-h-[90dvh] overflow-y-auto">
+              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
                 <h3 className="text-sm font-black uppercase tracking-wider text-white">
                   Instalar en iPhone / iPad
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
-                  className="text-steam-muted hover:text-white p-1 rounded cursor-pointer"
+                  aria-label="Cerrar guía iOS"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center text-steam-muted hover:text-white rounded-lg cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -73,7 +74,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="w-full btn-steam-blue py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+                className="w-full min-h-[44px] btn-steam-blue py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider cursor-pointer"
               >
                 Entendido
               </button>

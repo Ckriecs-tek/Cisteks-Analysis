@@ -1,0 +1,158 @@
+name: Build & Release v1.0 (APK, EXE e iOS)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    name: Android APK (Capacitor)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies & build web bundle
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: Build Android APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare APK artifact
+        run: |
+          mkdir -p release-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/Cisteks-Studio-Analysis-v1.0.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cisteks-android-apk
+          path: release-apk/Cisteks-Studio-Analysis-v1.0.apk
+
+  build-windows-exe:
+    name: Windows .EXE (Electron)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install desktop dependencies & build .EXE
+        working-directory: desktop
+        run: |
+          npm install
+          npx electron-builder --win nsis portable
+
+      - name: Upload Windows .EXE artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cisteks-windows-exe
+          path: desktop/dist/*.exe
+
+  build-ios-project:
+    name: iOS Build (Capacitor Xcode Unsigned)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & sync iOS
+        run: |
+          npm ci
+          npm run build
+          npx cap sync ios
+
+      - name: Install CocoaPods & compile unsigned iOS app
+        run: |
+          cd ios/App
+          pod install
+          xcodebuild -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ../build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Package iOS build artifact
+        run: |
+          mkdir -p release-ios
+          if [ -d "ios/build/Build/Products/Release-iphoneos/App.app" ]; then
+            cd ios/build/Build/Products/Release-iphoneos
+            zip -r ../../../../release-ios/Cisteks-Studio-Analysis-v1.0-iOS-Unsigned.zip App.app
+          else
+            zip -r release-ios/Cisteks-Studio-Analysis-v1.0-iOS-Project.zip ios -x "ios/App/Pods/*"
+          fi
+
+      - name: Upload iOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cisteks-ios-build
+          path: release-ios/*.zip
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-android-apk, build-windows-exe, build-ios-project]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: cisteks-android-apk
+          path: release-assets
+
+      - name: Download Windows EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: cisteks-windows-exe
+          path: release-assets
+
+      - name: Download iOS Build
+        uses: actions/download-artifact@v4
+        with:
+          name: cisteks-ios-build
+          path: release-assets
+
+      - name: Create GitHub Release with installers
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*

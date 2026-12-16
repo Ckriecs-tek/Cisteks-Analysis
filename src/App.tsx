@@ -25,6 +25,7 @@ import {
   Loader2,
   LogIn,
   LogOut,
+  Menu,
   MonitorSmartphone,
   NotebookPen,
   PenTool,
@@ -236,6 +237,7 @@ function DashboardApp() {
   }>({record: null, isFinal: false});
   const [showBackupModal, setShowBackupModal] = useState(false);
   const [showExeModal, setShowExeModal] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showCommunityModal, setShowCommunityModal] = useState(false);
   const [communityPosts, setCommunityPosts] = useState<CommunityPost[]>([]);
   const [workProfiles, setWorkProfiles] = useState<WorkProfile[]>([]);
@@ -1887,15 +1889,15 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
   return (
     <div className="min-h-screen flex flex-col">
       {/* ================================================================= */}
-      {/* BARRA SUPERIOR DE NAVEGACIÓN (HEADER)                             */}
+      {/* BARRA SUPERIOR DE NAVEGACIÓN (COMPACTA Y FIJA <= 56px EN MÓVIL)   */}
       {/* ================================================================= */}
-      <header className="bg-steam-topbar border-b border-black/60 sticky top-0 z-40 shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-          {/* Logo SVG personalizado Ckriecs Studio Analysis */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#2a475e] to-[#101822] border border-steam-blue/40 flex items-center justify-center shadow-md shrink-0">
+      <header className="bg-steam-topbar border-b border-black/60 sticky top-0 z-40 shadow-xl pt-[env(safe-area-inset-top)]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-2">
+          {/* Logo SVG personalizado Cisteks Studio Analysis */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-[#2a475e] to-[#101822] border border-steam-blue/40 flex items-center justify-center shadow-md shrink-0">
               <svg
-                className="w-6 h-6"
+                className="w-5 h-5 sm:w-6 sm:h-6"
                 viewBox="0 0 32 32"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -1922,7 +1924,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-black tracking-wide text-white text-sm sm:text-lg uppercase truncate">
+                <span className="font-black tracking-wide text-white text-xs sm:text-lg uppercase truncate">
                   CISTEKS{' '}
                   <span className="text-steam-blue font-semibold">
                     STUDIO ANALYSIS
@@ -1932,16 +1934,16 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                   v1.0
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-[11px] text-steam-muted">
-                <span className="inline-flex items-center gap-1.5 text-steam-pos font-medium">
+              <div className="flex items-center gap-2 text-[10px] sm:text-[11px] text-steam-muted truncate">
+                <span className="inline-flex items-center gap-1.5 text-steam-pos font-medium truncate">
                   <span
-                    className={`w-2 h-2 rounded-full ${
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                       cloudSyncing
                         ? 'bg-steam-blue animate-ping'
-                        : 'bg-steam-pos animate-pulse'
+                        : 'bg-steam-pos'
                     }`}
                   />
-                  <span>
+                  <span className="truncate">
                     {cloudSyncing ? 'Sincronizando nube...' : autosaveTimeText}
                   </span>
                 </span>
@@ -1949,32 +1951,37 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
             </div>
           </div>
 
-          {/* Botones de Acción Rápida + Comunidad + Cuenta Google / Invitado + Instalar App */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Controles de Cabecera: Vista Escritorio + Acceso Móvil */}
+          <div
+            data-tour="tour-community-header"
+            className="flex items-center gap-1.5 sm:gap-2 shrink-0"
+          >
             <button
               type="button"
               data-tour="tour-new-review"
-              onClick={requestNewReview}
-              title="Iniciar nueva reseña en esta pestaña (solicita guardar o cerrar la actual)"
-              className="btn-steam-green flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded text-xs font-extrabold uppercase tracking-wider shadow cursor-pointer"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                requestNewReview();
+              }}
+              title="Iniciar nueva reseña en esta pestaña"
+              className="btn-steam-green min-h-[40px] sm:min-h-[42px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded text-xs font-extrabold uppercase tracking-wider shadow cursor-pointer whitespace-nowrap"
             >
-              <FilePlus2 className="w-4 h-4" />
+              <FilePlus2 className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">+ Nueva Reseña</span>
+              <span className="sm:hidden">Nueva</span>
             </button>
 
-            <div
-              data-tour="tour-community-header"
-              className="flex items-center gap-1.5 sm:gap-2"
-            >
+            {/* Acciones completas en tablet/escritorio (md+) */}
+            <div className="hidden md:flex items-center gap-1.5 lg:gap-2">
               <button
                 type="button"
                 onClick={() => setShowCommunityModal(true)}
                 title="Servidor Comunitario: ver análisis de otros usuarios y Puntaje General"
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/40 transition shadow cursor-pointer"
+                className="min-h-[42px] flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/40 transition shadow cursor-pointer whitespace-nowrap"
               >
-                <Globe className="w-4 h-4" />
+                <Globe className="w-4 h-4 shrink-0" />
                 <span className="hidden lg:inline">Comunidad</span>
-                <span className="bg-steam-topbar text-steam-pos px-1.5 py-0.2 rounded-full text-[11px] font-extrabold">
+                <span className="bg-steam-topbar text-steam-pos px-1.5 py-0.2 rounded-full text-[11px] font-extrabold tabular-nums">
                   {communityPosts.length}
                 </span>
               </button>
@@ -1985,11 +1992,11 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                   setHistoryDrawer((prev) => ({...prev, isOpen: !prev.isOpen}))
                 }
                 title="Ver obras en progreso e historial completado"
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-cardLight hover:bg-steam-blue hover:text-steam-topbar text-xs font-bold text-white border border-white/10 transition shadow cursor-pointer"
+                className="min-h-[42px] flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded bg-steam-cardLight hover:bg-steam-blue hover:text-steam-topbar text-xs font-bold text-white border border-white/10 transition shadow cursor-pointer whitespace-nowrap"
               >
-                <Library className="w-4 h-4" />
-                <span className="hidden md:inline">Mis Obras</span>
-                <span className="bg-steam-topbar text-steam-blue px-1.5 py-0.2 rounded-full text-[11px] font-extrabold">
+                <Library className="w-4 h-4 shrink-0" />
+                <span>Mis Obras</span>
+                <span className="bg-steam-topbar text-steam-blue px-1.5 py-0.2 rounded-full text-[11px] font-extrabold tabular-nums">
                   {reviewsDb.length}
                 </span>
               </button>
@@ -1998,9 +2005,9 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                 type="button"
                 onClick={() => setShowBackupModal(true)}
                 title="Guardar externamente o restaurar historial en otra PC"
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-warn/15 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-bold border border-steam-warn/40 transition shadow cursor-pointer"
+                className="min-h-[42px] flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded bg-steam-warn/15 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-bold border border-steam-warn/40 transition shadow cursor-pointer whitespace-nowrap"
               >
-                <HardDriveDownload className="w-4 h-4" />
+                <HardDriveDownload className="w-4 h-4 shrink-0" />
                 <span className="hidden xl:inline">Respaldo</span>
               </button>
 
@@ -2008,9 +2015,9 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                 type="button"
                 onClick={() => setShowExeModal(true)}
                 title="Instalar en Android, iOS o crear .EXE para Windows"
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/30 transition cursor-pointer"
+                className="min-h-[42px] flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/30 transition cursor-pointer whitespace-nowrap"
               >
-                <MonitorSmartphone className="w-4 h-4" />
+                <MonitorSmartphone className="w-4 h-4 shrink-0" />
                 <span className="hidden xl:inline">.EXE / Móvil</span>
               </button>
 
@@ -2018,27 +2025,28 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                 type="button"
                 onClick={() => setShowTutorial(true)}
                 title="Abrir tutorial interactivo paso a paso"
-                className="p-2 rounded bg-[#101822] hover:bg-steam-cardLight text-steam-muted hover:text-white border border-white/10 transition cursor-pointer"
+                aria-label="Abrir tutorial"
+                className="min-h-[42px] min-w-[42px] flex items-center justify-center rounded bg-[#101822] hover:bg-steam-cardLight text-steam-muted hover:text-white border border-white/10 transition cursor-pointer"
               >
                 <HelpCircle className="w-4 h-4" />
               </button>
-            </div>
 
-            <PWAInstallButton compact />
+              <PWAInstallButton compact />
+            </div>
 
             {/* Botón Google Sign-In o Estado Invitado */}
             {authReady && (
               user ? (
-                <div className="flex items-center gap-1.5 bg-[#101822] border border-steam-pos/40 rounded px-2 py-1">
+                <div className="flex items-center gap-1 bg-[#101822] border border-steam-pos/40 rounded px-1.5 py-1 min-h-[40px]">
                   {user.photoURL ? (
                     <img
                       src={user.photoURL}
                       alt={user.displayName || 'Google'}
-                      className="w-6 h-6 rounded-full object-cover"
+                      className="w-6 h-6 rounded-full object-cover shrink-0"
                       referrerPolicy="no-referrer"
                     />
                   ) : (
-                    <Cloud className="w-4 h-4 text-steam-pos" />
+                    <Cloud className="w-4 h-4 text-steam-pos shrink-0" />
                   )}
                   <span className="hidden lg:inline text-xs font-bold text-white max-w-[95px] truncate">
                     {user.displayName?.split(' ')[0] || 'Google'}
@@ -2047,7 +2055,8 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     type="button"
                     onClick={handleSignOutToGuest}
                     title="Cerrar sesión de Google (volver a Modo Invitado)"
-                    className="p-1 rounded hover:bg-steam-negBg text-steam-muted hover:text-white transition cursor-pointer"
+                    aria-label="Cerrar sesión de Google"
+                    className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded hover:bg-steam-negBg text-steam-muted hover:text-white transition cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                   </button>
@@ -2057,87 +2066,184 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                   type="button"
                   disabled={authBusy}
                   onClick={handleSignInGoogle}
-                  title="Iniciar sesión con Google para guardar en la nube (actualmente en Modo Invitado)"
-                  className="flex items-center gap-1.5 px-2.5 py-2 rounded bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold border border-white/15 transition cursor-pointer"
+                  title="Iniciar sesión con Google para guardar en la nube"
+                  className="min-h-[40px] sm:min-h-[42px] flex items-center justify-center gap-1.5 px-2.5 rounded bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold border border-white/15 transition cursor-pointer whitespace-nowrap"
                 >
-                  <LogIn className="w-3.5 h-3.5 text-steam-blue" />
+                  <LogIn className="w-3.5 h-3.5 text-steam-blue shrink-0" />
                   <span className="hidden sm:inline">
-                    {authBusy ? 'Conectando...' : 'Google / Invitado'}
+                    {authBusy ? 'Conectando...' : 'Google'}
                   </span>
                 </button>
               )
             )}
-          </div>
-        </div>
 
-        {/* ================================================================= */}
-        {/* BARRA MULTI-PESTAÑAS ACTIVAS (ESTILO STEAM)                       */}
-        {/* ================================================================= */}
-        <div
-          data-tour="tour-tabs"
-          className="bg-[#101822] border-t border-white/10"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 py-1.5 overflow-x-auto tabs-scroll">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-steam-muted mr-1 shrink-0 hidden sm:inline">
-              Pestañas Activas:
-            </span>
-
-            <div className="flex items-center gap-1.5">
-              {workspace.tabs.map((tab, index) => {
-                const isActive = index === workspace.activeTabIndex;
-                const emoji = getCategoryEmoji(tab.category);
-                const label =
-                  (tab.title || '').trim() || `Nuevo Análisis #${index + 1}`;
-
-                return (
-                  <div
-                    key={tab.id}
-                    onClick={() => switchToTab(index)}
-                    className={`group flex items-center gap-2 px-3 py-1.5 rounded-t-md border text-xs font-semibold cursor-pointer transition max-w-[210px] shrink-0 ${
-                      isActive
-                        ? 'bg-steam-card border-steam-blue/60 text-white shadow-md'
-                        : 'bg-steam-topbar/80 border-white/10 text-steam-muted hover:text-white hover:bg-steam-card/60'
-                    }`}
-                  >
-                    <span className="shrink-0">{emoji}</span>
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                        tab.isCompleted ? 'bg-steam-pos' : 'bg-steam-warn'
-                      }`}
-                      title={tab.isCompleted ? 'Completado' : 'En progreso'}
-                    />
-                    <span className="truncate">{label}</span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        requestCloseTab(index);
-                      }}
-                      title="Cerrar pestaña"
-                      className="ml-1 w-4 h-4 rounded hover:bg-steam-negBg hover:text-white flex items-center justify-center text-[13px] leading-none transition cursor-pointer"
-                    >
-                      ×
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-
+            {/* Botón Menú Compacto en Móvil (< md) */}
             <button
               type="button"
-              onClick={() => createNewTab(true)}
-              title="Abrir una nueva pestaña paralela sin cerrar las actuales"
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded bg-steam-card hover:bg-steam-cardLight text-steam-blue hover:text-white text-xs font-bold border border-steam-blue/30 transition shrink-0 cursor-pointer"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú de herramientas'}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden min-h-[42px] min-w-[42px] flex items-center justify-center rounded bg-[#101822] hover:bg-steam-cardLight text-steam-blue border border-steam-blue/35 transition cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Nueva Pestaña</span>
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </button>
           </div>
         </div>
+
+        {/* Panel Desplegable Móvil (< md) con botones táctiles >= 44px */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-white/10 bg-[#101822] px-3 py-3 space-y-2 shadow-2xl animate-modal">
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setShowCommunityModal(true);
+                }}
+                className="min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-steam-blue/15 text-steam-blue border border-steam-blue/35 text-xs font-bold cursor-pointer"
+              >
+                <span className="flex items-center gap-2 min-w-0 truncate">
+                  <Globe className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Comunidad</span>
+                </span>
+                <span className="text-[11px] font-extrabold text-steam-pos tabular-nums">
+                  {communityPosts.length}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setHistoryDrawer((prev) => ({...prev, isOpen: true}));
+                }}
+                className="min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-steam-cardLight text-white border border-white/15 text-xs font-bold cursor-pointer"
+              >
+                <span className="flex items-center gap-2 min-w-0 truncate">
+                  <Library className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Mis Obras</span>
+                </span>
+                <span className="text-[11px] font-extrabold text-steam-blue tabular-nums">
+                  {reviewsDb.length}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setShowExeModal(true);
+                }}
+                className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-lg bg-steam-posBg/25 text-steam-pos border border-steam-pos/35 text-xs font-bold cursor-pointer"
+              >
+                <MonitorSmartphone className="w-4 h-4 shrink-0" />
+                <span className="truncate">APK / iOS / .EXE</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setShowBackupModal(true);
+                }}
+                className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-lg bg-steam-warn/15 text-steam-warn border border-steam-warn/35 text-xs font-bold cursor-pointer"
+              >
+                <HardDriveDownload className="w-4 h-4 shrink-0" />
+                <span className="truncate">Respaldo</span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setShowTutorial(true);
+                }}
+                className="min-h-[42px] flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-steam-card text-steam-text border border-white/10 text-xs font-bold cursor-pointer"
+              >
+                <HelpCircle className="w-4 h-4 text-steam-blue shrink-0" />
+                <span>Tutorial Paso a Paso</span>
+              </button>
+              <PWAInstallButton />
+            </div>
+          </div>
+        )}
       </header>
 
-      {/* Notificaciones Toast */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none">
+      {/* ================================================================= */}
+      {/* BARRA MULTI-PESTAÑAS ACTIVAS (FIJA EN DESKTOP, FLUIDA EN MÓVIL)   */}
+      {/* ================================================================= */}
+      <nav
+        aria-label="Pestañas activas"
+        data-tour="tour-tabs"
+        className="bg-[#101822] border-b border-white/10 md:sticky md:top-16 md:z-30"
+      >
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1.5 py-1.5 overflow-x-auto tabs-scroll">
+          <span className="text-[10px] font-extrabold uppercase tracking-wider text-steam-muted mr-1 shrink-0 hidden sm:inline">
+            Pestañas Activas:
+          </span>
+
+          <div className="flex items-center gap-1.5">
+            {workspace.tabs.map((tab, index) => {
+              const isActive = index === workspace.activeTabIndex;
+              const emoji = getCategoryEmoji(tab.category);
+              const label =
+                (tab.title || '').trim() || `Nuevo Análisis #${index + 1}`;
+
+              return (
+                <div
+                  key={tab.id}
+                  onClick={() => switchToTab(index)}
+                  className={`group min-h-[40px] flex items-center gap-1.5 pl-3 pr-1 py-1 rounded-t-md border text-xs font-semibold cursor-pointer transition max-w-[195px] sm:max-w-[220px] shrink-0 ${
+                    isActive
+                      ? 'bg-steam-card border-steam-blue/60 text-white shadow-md'
+                      : 'bg-steam-topbar/80 border-white/10 text-steam-muted hover:text-white hover:bg-steam-card/60'
+                  }`}
+                >
+                  <span className="shrink-0">{emoji}</span>
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                      tab.isCompleted ? 'bg-steam-pos' : 'bg-steam-warn'
+                    }`}
+                    title={tab.isCompleted ? 'Completado' : 'En progreso'}
+                  />
+                  <span className="truncate">{label}</span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      requestCloseTab(index);
+                    }}
+                    title="Cerrar pestaña"
+                    aria-label={`Cerrar pestaña ${label}`}
+                    className="min-w-[32px] min-h-[32px] rounded hover:bg-steam-negBg hover:text-white flex items-center justify-center text-sm leading-none transition cursor-pointer shrink-0"
+                  >
+                    ×
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => createNewTab(true)}
+            title="Abrir una nueva pestaña paralela sin cerrar las actuales"
+            className="min-h-[40px] flex items-center gap-1 px-3 py-1.5 rounded bg-steam-card hover:bg-steam-cardLight text-steam-blue hover:text-white text-xs font-bold border border-steam-blue/30 transition shrink-0 cursor-pointer whitespace-nowrap"
+          >
+            <Plus className="w-3.5 h-3.5 shrink-0" />
+            <span>Nueva Pestaña</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Notificaciones Toast (sin chocar con OfflineIndicator en móvil) */}
+      <div className="fixed bottom-16 sm:bottom-5 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-50 flex flex-col gap-2 pointer-events-none pb-[env(safe-area-inset-bottom)]">
         {toasts.map((t) => {
           const colors = {
             success: 'bg-steam-posBg border-steam-pos text-white',
@@ -2159,64 +2265,53 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
       {/* ================================================================= */}
       {/* CONTENIDO PRINCIPAL DEL ESPACIO DE TRABAJO                        */}
       {/* ================================================================= */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 w-full flex-1">
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 sm:space-y-6 w-full flex-1">
         {/* Banner Contextual de Pestaña Activa */}
-        <div className="bg-steam-card/90 border border-steam-blue/25 rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+        <div className="bg-steam-card/90 border border-steam-blue/25 rounded-lg p-3.5 sm:px-4 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-lg bg-steam-blue/15 border border-steam-blue/30 flex items-center justify-center shrink-0 text-base">
               {getCategoryEmoji(activeTab.category)}
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs sm:text-sm font-bold text-white truncate">
+                <span className="text-xs sm:text-sm font-bold text-white truncate max-w-full">
                   {activeTab.title.trim()
                     ? `${activeTab.title.trim()} (${activeTab.category})`
                     : `Nuevo Análisis (Pestaña ${workspace.activeTabIndex + 1})`}
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#101822] text-steam-blue border border-steam-blue/20">
+                <span className="text-[11px] font-medium text-steam-muted tabular-nums">
                   {activeTab.sessions.length}{' '}
-                  {activeTab.sessions.length === 1 ? 'sesión' : 'sesiones'}
-                </span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-steam-cardLight/60 text-steam-text">
+                  {activeTab.sessions.length === 1 ? 'sesión' : 'sesiones'} ·{' '}
                   {workspace.tabs.length}{' '}
-                  {workspace.tabs.length === 1
-                    ? 'pestaña abierta'
-                    : 'pestañas abiertas'}
+                  {workspace.tabs.length === 1 ? 'pestaña' : 'pestañas'} ·{' '}
+                  <span className={user ? 'text-steam-pos' : 'text-steam-warn'}>
+                    {user ? 'Google Sync' : 'Invitado'}
+                  </span>
                 </span>
-                {user ? (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-steam-posBg/35 text-steam-pos border border-steam-pos/30 inline-flex items-center gap-1">
-                    <Cloud className="w-3 h-3" /> Cuenta Google
-                  </span>
-                ) : (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-steam-warn/15 text-steam-warn border border-steam-warn/30 inline-flex items-center gap-1">
-                    <UserCheck className="w-3 h-3" /> Modo Invitado
-                  </span>
-                )}
               </div>
               <p className="text-[11px] text-steam-muted truncate">
-                Puedes mantener abiertas varias pestañas (ej. una serie y un
-                videojuego a la vez). Todo se guarda automáticamente.
+                Puedes mantener varias pestañas abiertas a la vez. Todo se guarda automáticamente.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto">
             <button
               type="button"
               onClick={() =>
                 setHistoryDrawer({isOpen: true, tab: 'in_progress'})
               }
-              className="px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-xs font-semibold text-steam-warn border border-steam-warn/30 transition flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[42px] px-3 py-2 rounded bg-[#101822] hover:bg-steam-cardLight text-xs font-semibold text-steam-warn border border-steam-warn/30 transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <Hourglass className="w-3.5 h-3.5" />
+              <Hourglass className="w-3.5 h-3.5 shrink-0" />
               <span>En Progreso ({inProgressCount})</span>
             </button>
             <button
               type="button"
               onClick={() => setHistoryDrawer({isOpen: true, tab: 'completed'})}
-              className="px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-xs font-semibold text-steam-pos border border-steam-pos/30 transition flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[42px] px-3 py-2 rounded bg-[#101822] hover:bg-steam-cardLight text-xs font-semibold text-steam-pos border border-steam-pos/30 transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <Trophy className="w-3.5 h-3.5" />
+              <Trophy className="w-3.5 h-3.5 shrink-0" />
               <span>Historial ({completedCount})</span>
             </button>
           </div>
@@ -2302,7 +2397,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                       type="button"
                       disabled={fichaSearchLoading}
                       onClick={handleSearchInternetForFicha}
-                      className="btn-steam-blue px-3.5 py-2.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer"
+                      className="btn-steam-blue min-h-[44px] px-3.5 py-2.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer"
                     >
                       {fichaSearchLoading ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -2339,14 +2434,14 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                       fichaSearchLoading ||
                       fichaInternetResults !== null ||
                       fichaSearchError) && (
-                      <div className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-steam-topbar border border-steam-blue/50 rounded-xl shadow-2xl overflow-hidden max-h-96 flex flex-col">
-                        <div className="overflow-y-auto divide-y divide-white/10">
+                      <div className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-steam-topbar border border-steam-blue/50 rounded-xl shadow-2xl overflow-hidden max-h-[65dvh] sm:max-h-96 flex flex-col">
+                        <div className="overflow-y-auto divide-y divide-white/10 overscroll-contain">
                           {matchingCommunityWorks.length > 0 && (
                             <div className="p-2 space-y-1">
-                              <div className="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-steam-blue flex items-center justify-between">
+                              <div className="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-steam-blue flex flex-wrap items-center justify-between gap-1">
                                 <span>Perfiles existentes en Comunidad</span>
                                 <span className="text-steam-muted font-normal">
-                                  Clic para vincular y sumar tu nota
+                                  Toca para vincular
                                 </span>
                               </div>
                               {matchingCommunityWorks.map((work) => (
@@ -2372,15 +2467,15 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                       'success',
                                     );
                                   }}
-                                  className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-steam-cardLight/70 transition flex items-center justify-between gap-2 cursor-pointer"
+                                  className="w-full min-h-[44px] text-left px-2.5 py-2 rounded-lg hover:bg-steam-cardLight/70 transition flex items-center justify-between gap-2 cursor-pointer"
                                 >
-                                  <div className="min-w-0">
-                                    <div className="flex items-center gap-1.5">
-                                      <span>{getCategoryEmoji(work.category)}</span>
+                                  <div className="min-w-0 flex-1">
+                                    <div className="flex items-center gap-1.5 min-w-0">
+                                      <span className="shrink-0">{getCategoryEmoji(work.category)}</span>
                                       <span className="text-xs font-bold text-white truncate">
                                         {work.title}
                                       </span>
-                                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#101822] text-steam-blue border border-steam-blue/25">
+                                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#101822] text-steam-blue border border-steam-blue/25 shrink-0">
                                         {work.category}
                                       </span>
                                     </div>
@@ -2396,7 +2491,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                       </div>
                                     )}
                                   </div>
-                                  <div className="text-right shrink-0 text-[11px] font-bold">
+                                  <div className="text-right shrink-0 text-[11px] font-bold tabular-nums">
                                     {work.averageScore10 !== null ? (
                                       <span className="text-steam-pos">
                                         ★ {work.averageScore10.toFixed(1)}/10 (
@@ -2420,16 +2515,16 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                 onMouseDown={(e) => e.preventDefault()}
                                 disabled={fichaSearchLoading}
                                 onClick={handleSearchInternetForFicha}
-                                className="w-full text-left px-3 py-2 rounded-lg bg-steam-blue/15 hover:bg-steam-blue/25 border border-steam-blue/35 text-xs font-bold text-steam-blue flex items-center justify-between gap-2 transition cursor-pointer"
+                                className="w-full min-h-[44px] text-left px-3 py-2 rounded-lg bg-steam-blue/15 hover:bg-steam-blue/25 border border-steam-blue/35 text-xs font-bold text-steam-blue flex items-center justify-between gap-2 transition cursor-pointer"
                               >
-                                <span className="flex items-center gap-2 truncate">
+                                <span className="flex items-center gap-2 min-w-0 truncate">
                                   {fichaSearchLoading ? (
                                     <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                                   ) : (
                                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
                                   )}
                                   <span className="truncate">
-                                    Buscar "{activeTab.title.trim()}" en internet y generar perfil
+                                    Buscar "{activeTab.title.trim()}" en internet
                                   </span>
                                 </span>
                                 <span className="text-[10px] uppercase tracking-wider shrink-0">
@@ -2458,7 +2553,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                 fichaInternetResults.map((cand, idx) => (
                                   <div
                                     key={`${cand.title}_${idx}`}
-                                    className="bg-steam-card border border-white/10 rounded-lg p-2.5 flex items-start justify-between gap-2.5"
+                                    className="bg-steam-card border border-white/10 rounded-lg p-2.5 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5"
                                   >
                                     <div className="min-w-0 flex-1 space-y-1">
                                       <div className="flex items-center gap-1.5 flex-wrap">
@@ -2489,7 +2584,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                       onClick={() =>
                                         handleCreateOrSelectInternetProfile(cand)
                                       }
-                                      className="btn-steam-green px-2.5 py-1.5 rounded text-[11px] font-bold shrink-0 cursor-pointer"
+                                      className="btn-steam-green min-h-[40px] px-3 py-2 rounded text-[11px] font-bold shrink-0 cursor-pointer w-full sm:w-auto"
                                     >
                                       Usar y Crear Perfil
                                     </button>
@@ -2513,7 +2608,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                         key={c.key}
                         type="button"
                         onClick={() => handleSetCategory(c.key)}
-                        className={`py-1.5 px-2 rounded text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                        className={`min-h-[42px] py-1.5 px-2 rounded text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                           activeTab.category === c.key
                             ? 'bg-steam-cardLight text-white shadow border border-steam-blue/40'
                             : 'text-steam-muted hover:text-white border border-transparent'
@@ -2731,7 +2826,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 
                   <button
                     type="submit"
-                    className="bg-steam-warn/90 hover:bg-steam-warn text-steam-topbar px-4 py-1.5 rounded text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow transition cursor-pointer"
+                    className="w-full sm:w-auto min-h-[42px] bg-steam-warn/90 hover:bg-steam-warn text-steam-topbar px-4 py-2 rounded text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow transition cursor-pointer"
                   >
                     <PlusCircle className="w-3.5 h-3.5" />
                     <span>Registrar Sesión</span>
@@ -2762,16 +2857,16 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                               {ses.progress}
                             </span>
                             <span className="text-[10px] text-steam-muted">
-                              • {ses.date}
+                              · {ses.date}
                             </span>
                           </div>
-                          <div className="flex items-center gap-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <button
                               type="button"
                               onClick={() =>
                                 handleConvertSessionToPoint(ses.id, 'pos')
                               }
-                              className="px-2 py-0.5 rounded bg-steam-posBg/40 hover:bg-steam-posBg text-steam-pos hover:text-white text-[10px] font-bold border border-steam-pos/30 transition cursor-pointer"
+                              className="min-h-[36px] px-2.5 py-1 rounded bg-steam-posBg/40 hover:bg-steam-posBg text-steam-pos hover:text-white text-[11px] font-bold border border-steam-pos/30 transition cursor-pointer"
                             >
                               + Positivo
                             </button>
@@ -2780,7 +2875,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                               onClick={() =>
                                 handleConvertSessionToPoint(ses.id, 'neg')
                               }
-                              className="px-2 py-0.5 rounded bg-steam-negBg/40 hover:bg-steam-negBg text-steam-neg hover:text-white text-[10px] font-bold border border-steam-neg/30 transition cursor-pointer"
+                              className="min-h-[36px] px-2.5 py-1 rounded bg-steam-negBg/40 hover:bg-steam-negBg text-steam-neg hover:text-white text-[11px] font-bold border border-steam-neg/30 transition cursor-pointer"
                             >
                               + Negativo
                             </button>
@@ -2788,9 +2883,10 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                               type="button"
                               onClick={() => handleDeleteSession(ses.id)}
                               title="Eliminar sesión"
-                              className="p-1 rounded text-steam-muted hover:text-steam-neg transition cursor-pointer"
+                              aria-label="Eliminar sesión"
+                              className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded text-steam-muted hover:text-steam-neg transition cursor-pointer"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
                         </div>
@@ -2836,7 +2932,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     value={inputPosText}
                     onChange={(e) => setInputPosText(e.target.value)}
                     placeholder="Ej. Combate táctico profundo y jefes memorables..."
-                    className="flex-1 bg-[#101822] border border-steam-cardLight focus:border-steam-pos rounded px-3 py-2 text-sm text-white placeholder-steam-muted/50 focus:outline-none"
+                    className="flex-1 min-w-0 min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-pos rounded px-3 py-2 text-sm text-white placeholder-steam-muted/50 focus:outline-none"
                   />
                   <div className="flex gap-2">
                     <select
@@ -2845,7 +2941,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                       onChange={(e) =>
                         setInputPosWeight(Number(e.target.value))
                       }
-                      className="bg-[#101822] border border-steam-cardLight focus:border-steam-pos rounded px-2.5 py-2 text-xs font-semibold text-steam-pos focus:outline-none cursor-pointer"
+                      className="flex-1 sm:flex-none min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-pos rounded px-2.5 py-2 text-xs font-semibold text-steam-pos focus:outline-none cursor-pointer"
                     >
                       <option value={1}>1/5 • Leve</option>
                       <option value={2}>2/5 • Agradable</option>
@@ -2855,7 +2951,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     </select>
                     <button
                       type="submit"
-                      className="btn-steam-green px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1 shrink-0 shadow cursor-pointer"
+                      className="btn-steam-green min-h-[42px] px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1 shrink-0 shadow cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Agregar
                     </button>
@@ -2871,33 +2967,36 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     activeTab.positives.map((pt) => (
                       <li
                         key={pt.id}
-                        className="flex items-center justify-between gap-2 bg-[#101822] border border-steam-pos/25 rounded px-3 py-1.5"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#101822] border border-steam-pos/25 rounded px-3 py-2"
                       >
-                        <span className="text-steam-pos font-bold shrink-0">
-                          +
-                        </span>
-                        <input
-                          type="text"
-                          value={pt.text}
-                          onChange={(e) =>
-                            updateActiveTab((tab) => ({
-                              ...tab,
-                              positives: tab.positives.map((p) =>
-                                p.id === pt.id
-                                  ? {...p, text: e.target.value}
-                                  : p,
-                              ),
-                            }))
-                          }
-                          onBlur={() =>
-                            persistWorkspaceAndDb(workspace, {
-                              immediateCloud: true,
-                            })
-                          }
-                          className="flex-1 bg-transparent border-b border-transparent focus:border-steam-pos text-steam-text focus:text-white focus:outline-none py-0.5 text-xs sm:text-sm"
-                        />
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-2 flex-1 min-w-0">
+                          <span className="text-steam-pos font-bold shrink-0">
+                            +
+                          </span>
+                          <input
+                            type="text"
+                            value={pt.text}
+                            onChange={(e) =>
+                              updateActiveTab((tab) => ({
+                                ...tab,
+                                positives: tab.positives.map((p) =>
+                                  p.id === pt.id
+                                    ? {...p, text: e.target.value}
+                                    : p,
+                                ),
+                              }))
+                            }
+                            onBlur={() =>
+                              persistWorkspaceAndDb(workspace, {
+                                immediateCloud: true,
+                              })
+                            }
+                            className="flex-1 min-w-0 bg-transparent border-b border-transparent focus:border-steam-pos text-steam-text focus:text-white focus:outline-none py-1 text-xs sm:text-sm"
+                          />
+                        </div>
+                        <div className="flex items-center justify-end gap-1.5 shrink-0">
                           <select
+                            aria-label="Cambiar peso positivo"
                             value={pt.weight}
                             onChange={(e) =>
                               updateActiveTab(
@@ -2912,7 +3011,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                 {immediateCloud: true},
                               )
                             }
-                            className="bg-steam-posBg/40 border border-steam-pos/40 rounded px-2 py-0.5 text-[11px] font-bold text-steam-pos focus:outline-none cursor-pointer"
+                            className="min-h-[38px] bg-steam-posBg/40 border border-steam-pos/40 rounded px-2.5 py-1 text-xs font-bold text-steam-pos focus:outline-none cursor-pointer"
                           >
                             {[1, 2, 3, 4, 5].map((w) => (
                               <option key={w} value={w}>
@@ -2922,6 +3021,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                           </select>
                           <button
                             type="button"
+                            aria-label="Eliminar punto positivo"
                             onClick={() =>
                               updateActiveTab(
                                 (tab) => ({
@@ -2933,9 +3033,9 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                 {immediateCloud: true},
                               )
                             }
-                            className="text-steam-muted hover:text-steam-neg p-1 transition cursor-pointer"
+                            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded text-steam-muted hover:text-steam-neg transition cursor-pointer"
                           >
-                            <X className="w-3.5 h-3.5" />
+                            <X className="w-4 h-4" />
                           </button>
                         </div>
                       </li>
@@ -2975,7 +3075,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     value={inputNegText}
                     onChange={(e) => setInputNegText(e.target.value)}
                     placeholder="Ej. Crashea tanto tiempo en esta misión y afecta tiempo de juego..."
-                    className="flex-1 bg-[#101822] border border-steam-cardLight focus:border-steam-neg rounded px-3 py-2 text-sm text-white placeholder-steam-muted/50 focus:outline-none"
+                    className="flex-1 min-w-0 min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-neg rounded px-3 py-2 text-sm text-white placeholder-steam-muted/50 focus:outline-none"
                   />
                   <div className="flex gap-2">
                     <select
@@ -2984,7 +3084,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                       onChange={(e) =>
                         setInputNegWeight(Number(e.target.value))
                       }
-                      className="bg-[#101822] border border-steam-cardLight focus:border-steam-neg rounded px-2.5 py-2 text-xs font-semibold text-steam-neg focus:outline-none cursor-pointer"
+                      className="flex-1 sm:flex-none min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-neg rounded px-2.5 py-2 text-xs font-semibold text-steam-neg focus:outline-none cursor-pointer"
                     >
                       <option value={1}>1/5 • Leve</option>
                       <option value={2}>2/5 • Mejorable</option>
@@ -2994,7 +3094,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     </select>
                     <button
                       type="submit"
-                      className="bg-steam-negBg hover:bg-steam-neg text-white px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1 shrink-0 transition shadow cursor-pointer"
+                      className="bg-steam-negBg hover:bg-steam-neg text-white min-h-[42px] px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1 shrink-0 transition shadow cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Agregar
                     </button>
@@ -3010,33 +3110,36 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     activeTab.negatives.map((pt) => (
                       <li
                         key={pt.id}
-                        className="flex items-center justify-between gap-2 bg-[#101822] border border-steam-neg/25 rounded px-3 py-1.5"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#101822] border border-steam-neg/25 rounded px-3 py-2"
                       >
-                        <span className="text-steam-neg font-bold shrink-0">
-                          -
-                        </span>
-                        <input
-                          type="text"
-                          value={pt.text}
-                          onChange={(e) =>
-                            updateActiveTab((tab) => ({
-                              ...tab,
-                              negatives: tab.negatives.map((p) =>
-                                p.id === pt.id
-                                  ? {...p, text: e.target.value}
-                                  : p,
-                              ),
-                            }))
-                          }
-                          onBlur={() =>
-                            persistWorkspaceAndDb(workspace, {
-                              immediateCloud: true,
-                            })
-                          }
-                          className="flex-1 bg-transparent border-b border-transparent focus:border-steam-neg text-steam-text focus:text-white focus:outline-none py-0.5 text-xs sm:text-sm"
-                        />
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-2 flex-1 min-w-0">
+                          <span className="text-steam-neg font-bold shrink-0">
+                            -
+                          </span>
+                          <input
+                            type="text"
+                            value={pt.text}
+                            onChange={(e) =>
+                              updateActiveTab((tab) => ({
+                                ...tab,
+                                negatives: tab.negatives.map((p) =>
+                                  p.id === pt.id
+                                    ? {...p, text: e.target.value}
+                                    : p,
+                                ),
+                              }))
+                            }
+                            onBlur={() =>
+                              persistWorkspaceAndDb(workspace, {
+                                immediateCloud: true,
+                              })
+                            }
+                            className="flex-1 min-w-0 bg-transparent border-b border-transparent focus:border-steam-neg text-steam-text focus:text-white focus:outline-none py-1 text-xs sm:text-sm"
+                          />
+                        </div>
+                        <div className="flex items-center justify-end gap-1.5 shrink-0">
                           <select
+                            aria-label="Cambiar gravedad negativa"
                             value={pt.weight}
                             onChange={(e) =>
                               updateActiveTab(
@@ -3051,7 +3154,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                 {immediateCloud: true},
                               )
                             }
-                            className="bg-steam-negBg/40 border border-steam-neg/40 rounded px-2 py-0.5 text-[11px] font-bold text-steam-neg focus:outline-none cursor-pointer"
+                            className="min-h-[38px] bg-steam-negBg/40 border border-steam-neg/40 rounded px-2.5 py-1 text-xs font-bold text-steam-neg focus:outline-none cursor-pointer"
                           >
                             {[1, 2, 3, 4, 5].map((w) => (
                               <option key={w} value={w}>
@@ -3061,6 +3164,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                           </select>
                           <button
                             type="button"
+                            aria-label="Eliminar punto negativo"
                             onClick={() =>
                               updateActiveTab(
                                 (tab) => ({
@@ -3072,9 +3176,9 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                 {immediateCloud: true},
                               )
                             }
-                            className="text-steam-muted hover:text-steam-neg p-1 transition cursor-pointer"
+                            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded text-steam-muted hover:text-steam-neg transition cursor-pointer"
                           >
-                            <X className="w-3.5 h-3.5" />
+                            <X className="w-4 h-4" />
                           </button>
                         </div>
                       </li>
@@ -3105,7 +3209,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                   <button
                     type="button"
                     onClick={() => handleApplySectionPreset(activeTab.category)}
-                    className="px-2.5 py-1.5 rounded bg-steam-blue/15 hover:bg-steam-blue/30 text-[11px] font-bold text-steam-blue border border-steam-blue/35 transition flex items-center gap-1 cursor-pointer"
+                    className="min-h-[38px] px-2.5 py-1.5 rounded bg-steam-blue/15 hover:bg-steam-blue/30 text-[11px] font-bold text-steam-blue border border-steam-blue/35 transition flex items-center gap-1 cursor-pointer"
                   >
                     <span>{activeCategoryMeta.emoji}</span>
                     <span>Plantilla {activeCategoryMeta.shortLabel}</span>
@@ -3113,14 +3217,14 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                   <button
                     type="button"
                     onClick={() => handleApplySectionPreset('game')}
-                    className="px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-[11px] font-semibold text-steam-text border border-white/10 transition flex items-center gap-1 cursor-pointer"
+                    className="min-h-[38px] px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-[11px] font-semibold text-steam-text border border-white/10 transition flex items-center gap-1 cursor-pointer"
                   >
                     🎮 Juego
                   </button>
                   <button
                     type="button"
                     onClick={() => handleApplySectionPreset('media')}
-                    className="px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-[11px] font-semibold text-steam-text border border-white/10 transition flex items-center gap-1 cursor-pointer"
+                    className="min-h-[38px] px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-[11px] font-semibold text-steam-text border border-white/10 transition flex items-center gap-1 cursor-pointer"
                   >
                     🎬 Cine/Series
                   </button>
@@ -3140,7 +3244,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     aria-label="Ícono del apartado"
                     value={newSectionIcon}
                     onChange={(e) => setNewSectionIcon(e.target.value)}
-                    className="bg-steam-card border border-steam-cardLight rounded px-2.5 py-2 text-sm text-white focus:outline-none cursor-pointer sm:w-20"
+                    className="min-h-[42px] bg-steam-card border border-steam-cardLight rounded px-2.5 py-2 text-sm text-white focus:outline-none cursor-pointer sm:w-20"
                   >
                     {[
                       '🎮',
@@ -3167,11 +3271,11 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     value={newSectionTitle}
                     onChange={(e) => setNewSectionTitle(e.target.value)}
                     placeholder="Nombre del apartado (Ej. Multijugador, Banda Sonora, Doblaje, Rejugabilidad...)"
-                    className="flex-1 bg-steam-card border border-steam-cardLight focus:border-steam-blue rounded px-3 py-2 text-xs sm:text-sm text-white placeholder-steam-muted/50 focus:outline-none"
+                    className="flex-1 min-w-0 min-h-[42px] bg-steam-card border border-steam-cardLight focus:border-steam-blue rounded px-3 py-2 text-xs sm:text-sm text-white placeholder-steam-muted/50 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="btn-steam-blue px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer"
+                    className="btn-steam-blue min-h-[42px] px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer"
                   >
                     <Plus className="w-4 h-4" /> Agregar
                   </button>
@@ -3190,8 +3294,8 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                       className="bg-[#101822]/90 border border-white/10 hover:border-steam-blue/30 rounded-lg p-3.5 transition"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div className="flex items-center gap-2 flex-1 min-w-[170px]">
-                          <span className="text-base select-none">
+                        <div className="flex items-center gap-2 flex-1 min-w-[160px]">
+                          <span className="text-base select-none shrink-0">
                             {sec.icon}
                           </span>
                           <input
@@ -3212,11 +3316,11 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                 immediateCloud: true,
                               })
                             }
-                            className="bg-transparent border-b border-transparent focus:border-steam-blue text-xs sm:text-sm font-bold text-white focus:outline-none px-1 py-0.5 w-full"
+                            className="bg-transparent border-b border-transparent focus:border-steam-blue text-xs sm:text-sm font-bold text-white focus:outline-none px-1 py-0.5 w-full min-w-0"
                           />
                         </div>
 
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 shrink-0">
                           <select
                             aria-label="Nota opcional del apartado"
                             value={sec.rating}
@@ -3233,7 +3337,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                                 {immediateCloud: true},
                               )
                             }
-                            className="bg-steam-card border border-steam-cardLight rounded px-2 py-1 text-[11px] font-semibold text-steam-blue focus:outline-none cursor-pointer"
+                            className="min-h-[38px] bg-steam-card border border-steam-cardLight rounded px-2 py-1 text-xs font-semibold text-steam-blue focus:outline-none cursor-pointer"
                           >
                             {['', '5', '4', '3', '2', '1'].map((r) => (
                               <option key={r || 'none'} value={r}>
@@ -3247,18 +3351,20 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                             disabled={index === 0}
                             onClick={() => handleMoveSection(sec.id, -1)}
                             title="Subir"
-                            className="p-1 rounded bg-steam-card hover:bg-steam-cardLight text-steam-muted hover:text-white disabled:opacity-30 cursor-pointer"
+                            aria-label="Subir apartado"
+                            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded bg-steam-card hover:bg-steam-cardLight text-steam-muted hover:text-white disabled:opacity-30 cursor-pointer"
                           >
-                            <ChevronUp className="w-3.5 h-3.5" />
+                            <ChevronUp className="w-4 h-4" />
                           </button>
                           <button
                             type="button"
                             disabled={index === activeTab.sections.length - 1}
                             onClick={() => handleMoveSection(sec.id, 1)}
                             title="Bajar"
-                            className="p-1 rounded bg-steam-card hover:bg-steam-cardLight text-steam-muted hover:text-white disabled:opacity-30 cursor-pointer"
+                            aria-label="Bajar apartado"
+                            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded bg-steam-card hover:bg-steam-cardLight text-steam-muted hover:text-white disabled:opacity-30 cursor-pointer"
                           >
-                            <ChevronDown className="w-3.5 h-3.5" />
+                            <ChevronDown className="w-4 h-4" />
                           </button>
                           <button
                             type="button"
@@ -3274,9 +3380,10 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                               )
                             }
                             title="Eliminar apartado"
-                            className="p-1 rounded bg-steam-card hover:bg-steam-negBg text-steam-muted hover:text-white cursor-pointer"
+                            aria-label="Eliminar apartado"
+                            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded bg-steam-card hover:bg-steam-negBg text-steam-muted hover:text-white cursor-pointer"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
                       </div>
@@ -3408,11 +3515,11 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
             {/* 6. Generador de Opinión en 3 Modos + Copiado */}
             <section
               data-tour="tour-generator"
-              className="bg-steam-card/95 border border-white/10 rounded-lg p-5 shadow-xl"
+              className="bg-steam-card/95 border border-white/10 rounded-lg p-4 sm:p-5 shadow-xl"
             >
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                  <Cpu className="w-4 h-4 text-steam-blue" />
+                  <Cpu className="w-4 h-4 text-steam-blue shrink-0" />
                   5. Generador de Opinión (3 Modos)
                 </h2>
                 <span
@@ -3460,18 +3567,18 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                         {immediateCloud: true},
                       )
                     }
-                    className={`py-2 px-2 rounded text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer ${
+                    className={`min-h-[46px] py-2 px-1.5 sm:px-2 rounded text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer ${
                       activeTab.generationMode === key
                         ? 'bg-steam-cardLight text-white shadow'
                         : 'text-steam-muted hover:text-white'
                     }`}
                   >
                     <Icon
-                      className={`w-3.5 h-3.5 ${
+                      className={`w-3.5 h-3.5 shrink-0 ${
                         key === 'ai' ? 'text-steam-blue' : ''
                       }`}
                     />
-                    <span>{label}</span>
+                    <span className="text-center leading-tight">{label}</span>
                   </button>
                 ))}
               </div>
@@ -3504,9 +3611,9 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                 type="button"
                 disabled={aiLoading}
                 onClick={handleGenerateOpinion}
-                className="w-full btn-steam-blue py-3 px-4 rounded font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg mb-4 cursor-pointer"
+                className="w-full min-h-[44px] btn-steam-blue py-3 px-4 rounded font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg mb-4 cursor-pointer"
               >
-                <Wand2 className="w-4 h-4" />
+                <Wand2 className="w-4 h-4 shrink-0" />
                 <span>
                   {activeTab.generationMode === 'manual'
                     ? 'Compilar Análisis Manual'
@@ -3533,7 +3640,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                   >
                     Resultado final (editable):
                   </label>
-                  <span className="text-[10px] text-steam-muted">
+                  <span className="text-[10px] text-steam-muted tabular-nums">
                     {verdictWordCount}{' '}
                     {verdictWordCount === 1 ? 'palabra' : 'palabras'}
                   </span>
@@ -3560,18 +3667,18 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                 <button
                   type="button"
                   onClick={() => handleCopyFormatted('clean')}
-                  className="py-2.5 px-3 rounded bg-[#101822] hover:bg-steam-cardLight text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10 transition cursor-pointer"
+                  className="min-h-[44px] py-2.5 px-3 rounded bg-[#101822] hover:bg-steam-cardLight text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10 transition cursor-pointer"
                 >
-                  <Copy className="w-3.5 h-3.5 text-steam-pos" />
+                  <Copy className="w-3.5 h-3.5 text-steam-pos shrink-0" />
                   <span>Texto Limpio</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleCopyFormatted('bbcode')}
-                  className="py-2.5 px-3 rounded bg-[#101822] hover:bg-steam-cardLight text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10 transition cursor-pointer"
+                  className="min-h-[44px] py-2.5 px-3 rounded bg-[#101822] hover:bg-steam-cardLight text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10 transition cursor-pointer"
                 >
-                  <Code2 className="w-3.5 h-3.5 text-steam-blue" />
+                  <Code2 className="w-3.5 h-3.5 text-steam-blue shrink-0" />
                   <span>BBCode Steam</span>
                 </button>
               </div>
@@ -3580,18 +3687,18 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                 <button
                   type="button"
                   onClick={handleSaveAndContinueLater}
-                  className="w-full py-3 px-4 rounded bg-steam-warn/20 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-warn/45 transition shadow-lg cursor-pointer"
+                  className="w-full min-h-[44px] py-3 px-4 rounded bg-steam-warn/20 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-warn/45 transition shadow-lg cursor-pointer"
                 >
-                  <Bookmark className="w-4 h-4" />
+                  <Bookmark className="w-4 h-4 shrink-0" />
                   <span>Guardar y continuar después</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleFinalizeReview}
-                  className="w-full btn-steam-green py-3 px-4 rounded text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                  className="w-full min-h-[44px] btn-steam-green py-3 px-4 rounded text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer"
                 >
-                  <CheckCircle2 className="w-4 h-4" />
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>Finalizar Reseña (Enviar a Historial)</span>
                 </button>
 
@@ -3599,9 +3706,9 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                   type="button"
                   disabled={publishingCommunity}
                   onClick={() => handlePublishReviewToCommunity(activeTab)}
-                  className="w-full py-2.5 px-4 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-blue/40 transition cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-4 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-blue/40 transition cursor-pointer"
                 >
-                  <Globe className="w-4 h-4" />
+                  <Globe className="w-4 h-4 shrink-0" />
                   <span>
                     {publishingCommunity
                       ? 'Publicando en Comunidad...'
@@ -3616,47 +3723,46 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
         {/* ================================================================= */}
         {/* 6. CENTRO DE RESPALDO EXTERNO Y MIGRACIÓN DE PC (CARD INFERIOR)   */}
         {/* ================================================================= */}
-        <section className="bg-steam-card/95 border border-steam-warn/35 rounded-xl p-5 sm:p-6 shadow-2xl">
+        <section className="bg-steam-card/95 border border-steam-warn/35 rounded-xl p-4 sm:p-6 shadow-2xl">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-lg bg-steam-warn/20 border border-steam-warn/40 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5 text-steam-warn" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white">
-                  Respaldo Externo y Migración de PC (Guardar Externamente)
+                  Respaldo Externo y Migración de PC
                 </h2>
                 <p className="text-xs text-steam-muted mt-0.5">
                   Exporta todo tu historial, obras en progreso y pestañas activas
-                  en un archivo externo para cambiar de computadora sin perder
-                  ningún análisis.
+                  en un archivo externo para cambiar de equipo sin perder nada.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
-              <div className="bg-[#101822] border border-white/10 rounded-lg px-3 py-2 text-center min-w-[92px]">
+            <div className="grid grid-cols-3 sm:flex items-center gap-2 sm:gap-3 shrink-0 tabular-nums">
+              <div className="bg-[#101822] border border-white/10 rounded-lg px-2.5 sm:px-3 py-2 text-center sm:min-w-[92px]">
                 <div className="text-base font-black text-white">
                   {reviewsDb.length}
                 </div>
-                <div className="text-[10px] uppercase text-steam-muted font-semibold">
-                  Total Guardadas
+                <div className="text-[10px] uppercase text-steam-muted font-semibold truncate">
+                  Guardadas
                 </div>
               </div>
-              <div className="bg-[#101822] border border-white/10 rounded-lg px-3 py-2 text-center min-w-[92px]">
+              <div className="bg-[#101822] border border-white/10 rounded-lg px-2.5 sm:px-3 py-2 text-center sm:min-w-[92px]">
                 <div className="text-base font-black text-steam-blue">
                   {workspace.tabs.length}
                 </div>
-                <div className="text-[10px] uppercase text-steam-muted font-semibold">
-                  Pestañas Activas
+                <div className="text-[10px] uppercase text-steam-muted font-semibold truncate">
+                  Pestañas
                 </div>
               </div>
-              <div className="bg-[#101822] border border-white/10 rounded-lg px-3 py-2 text-center min-w-[125px]">
-                <div className="text-xs font-bold text-steam-warn">
+              <div className="bg-[#101822] border border-white/10 rounded-lg px-2.5 sm:px-3 py-2 text-center sm:min-w-[125px]">
+                <div className="text-xs font-bold text-steam-warn truncate">
                   {lastBackupLabel}
                 </div>
-                <div className="text-[10px] uppercase text-steam-muted font-semibold mt-0.5">
-                  Último Respaldo
+                <div className="text-[10px] uppercase text-steam-muted font-semibold mt-0.5 truncate">
+                  Backup
                 </div>
               </div>
             </div>
@@ -3666,27 +3772,27 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
             <button
               type="button"
               onClick={handleDownloadBackupJson}
-              className="btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+              className="btn-steam-green min-h-[44px] py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-4 h-4 shrink-0" />
               <span>Descargar Respaldo Completo (.json)</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleTriggerJsonImport(false)}
-              className="btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+              className="btn-steam-blue min-h-[44px] py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
             >
-              <Upload className="w-4 h-4" />
+              <Upload className="w-4 h-4 shrink-0" />
               <span>Restaurar / Importar Respaldo (.json)</span>
             </button>
 
             <button
               type="button"
               onClick={handleExportTxt}
-              className="py-3 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer"
+              className="min-h-[44px] py-3 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer"
             >
-              <FileText className="w-4 h-4 text-steam-blue" />
+              <FileText className="w-4 h-4 text-steam-blue shrink-0" />
               <span>Exportar Todo en Texto Legible (.txt)</span>
             </button>
           </div>

@@ -22456,6 +22456,37 @@ var FolderSync = createLucideIcon("folder-sync", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var GitBranch = createLucideIcon("git-branch", [
+	["line", {
+		x1: "6",
+		x2: "6",
+		y1: "3",
+		y2: "15",
+		key: "17qcm7"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "6",
+		r: "3",
+		key: "1h7g24"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "18",
+		r: "3",
+		key: "fqmcym"
+	}],
+	["path", {
+		d: "M18 9a9 9 0 0 1-9 9",
+		key: "n2h4wq"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var GitMerge = createLucideIcon("git-merge", [
 	["circle", {
 		cx: "18",
@@ -22684,6 +22715,26 @@ var LogOut = createLucideIcon("log-out", [
 	["path", {
 		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
 		key: "1uf3rs"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Menu = createLucideIcon("menu", [
+	["path", {
+		d: "M4 5h16",
+		key: "1tepv9"
+	}],
+	["path", {
+		d: "M4 12h16",
+		key: "1lakjw"
+	}],
+	["path", {
+		d: "M4 19h16",
+		key: "1djgab"
 	}]
 ]);
 /**
@@ -22924,6 +22975,19 @@ var Sparkles = createLucideIcon("sparkles", [
 		key: "6kqj1y"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Terminal = createLucideIcon("terminal", [["path", {
+	d: "M12 19h8",
+	key: "baeox8"
+}], ["path", {
+	d: "m4 17 6-6-6-6",
+	key: "1yngyt"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -51786,9 +51850,9 @@ var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 var StartupModal = ({ isOpen, user, authMode, authBusy, hasPrevSession, prevTabsCount, reviewsDb, onSignInGoogle, onContinueAsGuest, onSignOut, onStartNew, onContinuePrev, onOpenSavedWork, onTriggerImport }) => {
 	if (!isOpen) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto",
+		className: "fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-steam-topbar border border-steam-blue/40 rounded-2xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl space-y-5 animate-modal my-auto",
+			className: "bg-steam-topbar border border-steam-blue/40 rounded-2xl max-w-2xl w-full p-4 sm:p-7 shadow-2xl space-y-4 sm:space-y-5 animate-modal my-auto max-h-[92dvh] overflow-y-auto",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "flex items-center justify-between gap-3 border-b border-white/10 pb-4",
@@ -51875,7 +51939,7 @@ var StartupModal = ({ isOpen, user, authMode, authBusy, hasPrevSession, prevTabs
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onSignOut,
-							className: "px-3 py-1.5 rounded-lg bg-steam-card hover:bg-steam-negBg text-steam-muted hover:text-white text-xs font-bold border border-white/10 transition flex items-center gap-1.5 cursor-pointer",
+							className: "min-h-[40px] px-3 py-2 rounded-lg bg-steam-card hover:bg-steam-negBg text-steam-muted hover:text-white text-xs font-bold border border-white/10 transition flex items-center gap-1.5 cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cambiar a Invitado" })]
 						})]
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -52050,7 +52114,7 @@ var StartupModal = ({ isOpen, user, authMode, authBusy, hasPrevSession, prevTabs
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => onOpenSavedWork(item.id),
-									className: "btn-steam-blue px-3 py-1.5 rounded text-xs font-bold shrink-0 shadow cursor-pointer",
+									className: "btn-steam-blue min-h-[40px] px-3.5 py-2 rounded text-xs font-bold shrink-0 shadow cursor-pointer",
 									children: "Continuar"
 								})]
 							}, item.id);
@@ -52065,7 +52129,7 @@ var StartupModal = ({ isOpen, user, authMode, authBusy, hasPrevSession, prevTabs
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onTriggerImport,
-						className: "px-3.5 py-2 rounded-lg bg-steam-warn/15 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-bold border border-steam-warn/40 transition flex items-center gap-1.5 cursor-pointer",
+						className: "min-h-[42px] px-3.5 py-2 rounded-lg bg-steam-warn/15 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-bold border border-steam-warn/40 transition flex items-center gap-1.5 cursor-pointer",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Importar Respaldo Externo (.json)" })]
 					})]
 				})
@@ -52076,52 +52140,55 @@ var StartupModal = ({ isOpen, user, authMode, authBusy, hasPrevSession, prevTabs
 var NewReviewGuardModal = ({ isOpen, heading, workTitle, onSaveAndContinue, onDiscardAndPurge, onCancel }) => {
 	if (!isOpen) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4",
+		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-steam-topbar border border-steam-warn/50 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-modal",
+			className: "bg-steam-topbar border border-steam-warn/50 rounded-xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-modal max-h-[92dvh] overflow-y-auto",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-start gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "w-10 h-10 rounded-xl bg-steam-warn/20 border border-steam-warn flex items-center justify-center shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-5 h-5 text-steam-warn" })
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "text-base font-black text-white",
-					children: heading
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-xs text-steam-muted mt-1 leading-relaxed",
-					children: [
-						"Tienes avances escritos en",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
-							className: "text-white",
-							children: [
-								"\"",
-								workTitle,
-								"\""
-							]
-						}),
-						". Elige si deseas guardar hasta donde avanzaste o borrarla por completo."
-					]
-				})] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "text-base font-black text-white",
+						children: heading
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-xs text-steam-muted mt-1 leading-relaxed",
+						children: [
+							"Tienes avances escritos en",
+							" ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
+								className: "text-white",
+								children: [
+									"\"",
+									workTitle,
+									"\""
+								]
+							}),
+							". Elige si deseas guardar hasta donde avanzaste o borrarla por completo."
+						]
+					})]
+				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-2.5 pt-2",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onSaveAndContinue,
-						className: "w-full btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookmarkCheck, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1. Guardar hasta donde agregué y continuar después" })]
+						className: "w-full min-h-[44px] btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookmarkCheck, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1. Guardar hasta donde agregué" })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: onDiscardAndPurge,
-						className: "w-full py-3 px-4 rounded-lg bg-steam-negBg hover:bg-steam-neg text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-neg transition shadow cursor-pointer",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "2. Cerrar sin guardar (Borrar datos)" })]
+						className: "w-full min-h-[44px] py-3 px-4 rounded-lg bg-steam-negBg hover:bg-steam-neg text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-neg transition shadow cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "2. Cerrar sin guardar (Borrar)" })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onCancel,
-						className: "w-full py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-steam-text text-xs font-bold border border-white/10 transition cursor-pointer",
+						className: "w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-steam-text text-xs font-bold border border-white/10 transition cursor-pointer",
 						children: "3. Cancelar y seguir editando"
 					})
 				]
@@ -52135,9 +52202,9 @@ var ArchiveConfirmationModal = ({ record, isFinal, onClose, onViewInHistory, onP
 	const meta = getCategoryMeta(record.category);
 	const scoreText = m.score10 !== null ? `${m.score10.toFixed(1)} / 10 (${m.steamLabel})` : "Sin puntaje aún";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4",
+		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-steam-topbar border border-steam-blue/40 rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-modal",
+			className: "bg-steam-topbar border border-steam-blue/40 rounded-xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-5 animate-modal max-h-[92dvh] overflow-y-auto",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start gap-3.5 border-b border-white/10 pb-4",
@@ -52237,20 +52304,20 @@ var ArchiveConfirmationModal = ({ record, isFinal, onClose, onViewInHistory, onP
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => onPublishRecord(record),
-						className: "w-full btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Publicar en Servidor Comunitario (Sumar Puntaje)" })]
+						className: "w-full min-h-[44px] btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Publicar en Servidor Comunitario (Sumar Puntaje)" })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onClose,
-							className: "btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CirclePlus, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Nueva Plantilla" })]
+							className: "min-h-[44px] btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CirclePlus, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Nueva Plantilla" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onViewInHistory,
-							className: "py-3 px-4 rounded-lg bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Library, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ver en Mis Obras" })]
+							className: "min-h-[44px] py-3 px-4 rounded-lg bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Library, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ver en Mis Obras" })]
 						})]
 					})]
 				})
@@ -52261,48 +52328,51 @@ var ArchiveConfirmationModal = ({ record, isFinal, onClose, onViewInHistory, onP
 var ImportChoiceModal = ({ isOpen, fileName, count, onApply, onCancel }) => {
 	if (!isOpen) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4",
+		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-steam-topbar border border-steam-blue/40 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-modal",
+			className: "bg-steam-topbar border border-steam-blue/40 rounded-xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-modal max-h-[92dvh] overflow-y-auto",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-start gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "w-10 h-10 rounded-xl bg-steam-blue/20 border border-steam-blue flex items-center justify-center shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderSync, { className: "w-5 h-5 text-steam-blue" })
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "text-base font-black text-white",
-					children: "Restaurar Respaldo Externo (.json)"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-xs text-steam-muted mt-1 leading-relaxed",
-					children: [
-						"Se encontraron ",
-						count,
-						" ",
-						count === 1 ? "obra guardada" : "obras guardadas",
-						" en \"",
-						fileName,
-						"\". ¿Cómo deseas importarlas?"
-					]
-				})] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "text-base font-black text-white",
+						children: "Restaurar Respaldo Externo (.json)"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-xs text-steam-muted mt-1 leading-relaxed",
+						children: [
+							"Se encontraron ",
+							count,
+							" ",
+							count === 1 ? "obra guardada" : "obras guardadas",
+							" en \"",
+							fileName,
+							"\". ¿Cómo deseas importarlas?"
+						]
+					})]
+				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-2.5 pt-1",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => onApply("merge"),
-						className: "w-full btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitMerge, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Combinar con historial actual (Sin duplicados)" })]
+						className: "w-full min-h-[44px] btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitMerge, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Combinar con historial actual (Sin duplicados)" })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => onApply("replace"),
-						className: "w-full btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Reemplazar historial completo" })]
+						className: "w-full min-h-[44px] btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Reemplazar historial completo" })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onCancel,
-						className: "w-full py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-steam-text text-xs font-bold border border-white/10 transition cursor-pointer",
+						className: "w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-steam-text text-xs font-bold border border-white/10 transition cursor-pointer",
 						children: "Cancelar"
 					})
 				]
@@ -52313,33 +52383,37 @@ var ImportChoiceModal = ({ isOpen, fileName, count, onApply, onCancel }) => {
 var BackupHubModal = ({ isOpen, totalSaved, openTabsCount, lastBackupLabel, onClose, onDownloadJson, onTriggerImport, onExportTxt }) => {
 	if (!isOpen) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4",
+		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-steam-topbar border border-steam-warn/40 rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-modal",
+			className: "bg-steam-topbar border border-steam-warn/40 rounded-xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-modal max-h-[92dvh] overflow-y-auto",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between border-b border-white/10 pb-3",
+					className: "flex items-center justify-between gap-2 border-b border-white/10 pb-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2.5",
+						className: "flex items-center gap-2.5 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-9 h-9 rounded-lg bg-steam-warn/20 border border-steam-warn/40 flex items-center justify-center",
+							className: "w-9 h-9 rounded-lg bg-steam-warn/20 border border-steam-warn/40 flex items-center justify-center shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardDriveDownload, { className: "w-5 h-5 text-steam-warn" })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "font-extrabold text-white text-sm uppercase tracking-wider",
-							children: "Respaldo Externo y Migración"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-[11px] text-steam-muted",
-							children: "Guarda o traslada tus reseñas entre equipos"
-						})] })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "font-extrabold text-white text-sm uppercase tracking-wider truncate",
+								children: "Respaldo Externo y Migración"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] text-steam-muted truncate",
+								children: "Guarda o traslada tus reseñas entre equipos"
+							})]
+						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onClose,
-						className: "text-steam-muted hover:text-white p-1 rounded cursor-pointer",
+						"aria-label": "Cerrar respaldo",
+						className: "min-h-[44px] min-w-[44px] flex items-center justify-center text-steam-muted hover:text-white rounded-lg cursor-pointer shrink-0",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" })
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-3 gap-2 text-center",
+					className: "grid grid-cols-3 gap-2 text-center tabular-nums",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "bg-[#101822] border border-white/10 rounded-lg p-3",
@@ -52364,7 +52438,7 @@ var BackupHubModal = ({ isOpen, totalSaved, openTabsCount, lastBackupLabel, onCl
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "bg-[#101822] border border-white/10 rounded-lg p-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-xs font-bold text-steam-warn mt-1",
+								className: "text-xs font-bold text-steam-warn mt-1 truncate",
 								children: lastBackupLabel || "Nunca"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-[10px] uppercase text-steam-muted mt-1",
@@ -52379,20 +52453,20 @@ var BackupHubModal = ({ isOpen, totalSaved, openTabsCount, lastBackupLabel, onCl
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onDownloadJson,
-							className: "w-full btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Descargar Respaldo Completo (.json)" })]
+							className: "w-full min-h-[44px] btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Descargar Respaldo Completo (.json)" })]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onTriggerImport,
-							className: "w-full btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restaurar / Importar Respaldo (.json)" })]
+							className: "w-full min-h-[44px] btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restaurar / Importar Respaldo (.json)" })]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onExportTxt,
-							className: "w-full py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-4 h-4 text-steam-blue" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Exportar Todo en Texto Legible (.txt)" })]
+							className: "w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-4 h-4 text-steam-blue shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Exportar Todo en Texto Legible (.txt)" })]
 						})
 					]
 				})
@@ -52402,18 +52476,20 @@ var BackupHubModal = ({ isOpen, totalSaved, openTabsCount, lastBackupLabel, onCl
 };
 var ExeMobileModal = ({ isOpen, onClose, sharedAppUrl, appVersion, onCopyCommand, onDownloadStandaloneHtml, onDownloadCapacitorKit, onDownloadWindowsExeKit, onDownloadWindowsLauncher }) => {
 	const { isInstallable, isInstalled, install } = usePWAInstall();
-	const [activePlatformTab, setActivePlatformTab] = import_react.useState("mobile");
+	const [activePlatformTab, setActivePlatformTab] = import_react.useState("github");
 	if (!isOpen) return null;
 	const capSyncAndroidCmd = "npm run cap:android";
 	const capSyncIosCmd = "npm run cap:ios";
 	const electronBuildCmd = "npm install && npm run dist:win";
+	const normalizedTag = appVersion.split(".").length === 2 ? `${appVersion}.0` : appVersion;
+	const releaseTagCmd = `git tag v${normalizedTag} && git push origin v${normalizedTag}`;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto",
+		className: "fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-steam-topbar border border-steam-cardLight rounded-xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-modal my-auto",
+			className: "bg-steam-topbar border border-steam-cardLight rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-modal my-auto max-h-[92dvh] overflow-y-auto",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-start justify-between gap-3 border-b border-white/10 pb-3",
+					className: "flex items-start justify-between gap-2.5 border-b border-white/10 pb-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -52425,8 +52501,8 @@ var ExeMobileModal = ({ isOpen, onClose, sharedAppUrl, appVersion, onCopyCommand
 								className: "font-black text-white text-sm sm:text-base tracking-wide truncate",
 								children: ["Cisteks Studio Analysis v", appVersion]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-steam-muted truncate",
-								children: "Android (APK) · iOS · Windows (.EXE) · Sincronización Google"
+								className: "text-[11px] sm:text-xs text-steam-muted truncate",
+								children: "APK · iOS · Windows .EXE (GitHub y Descarga Directa)"
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -52440,48 +52516,244 @@ var ExeMobileModal = ({ isOpen, onClose, sharedAppUrl, appVersion, onCopyCommand
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "bg-[#101822] border border-white/10 rounded-lg p-3 space-y-1.5 text-xs",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-2",
+						className: "flex flex-wrap items-center justify-between gap-1.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "text-steam-muted font-medium",
-							children: "Servidor oficial configurado en APK, iOS y .EXE"
+							children: "Servidor oficial en APK, iOS y .EXE"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-steam-pos font-bold whitespace-nowrap",
+							className: "text-steam-pos font-bold text-[11px]",
 							children: "com.cisteks.studioanalysis"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2",
+						className: "flex items-center gap-2 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-							className: "flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all",
+							className: "flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all",
 							children: sharedAppUrl
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => onCopyCommand(sharedAppUrl),
 							title: "Copiar URL oficial",
-							className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" })
+							"aria-label": "Copiar URL oficial",
+							className: "min-h-[42px] min-w-[42px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-4 h-4" })
 						})]
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-2 gap-1.5 p-1 bg-[#101822] border border-white/10 rounded-lg",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => setActivePlatformTab("mobile"),
-						className: `min-h-[44px] px-3 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap ${activePlatformTab === "mobile" ? "bg-steam-blue text-steam-topbar shadow" : "text-steam-muted hover:text-white"}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Android (APK) e iOS" })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => setActivePlatformTab("windows"),
-						className: `min-h-[44px] px-3 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap ${activePlatformTab === "windows" ? "bg-steam-pos text-steam-topbar shadow" : "text-steam-muted hover:text-white"}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Windows (.EXE Electron)" })]
-					})]
+					className: "grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 bg-[#101822] border border-white/10 rounded-lg",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setActivePlatformTab("github"),
+							className: `min-h-[44px] px-2.5 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap ${activePlatformTab === "github" ? "bg-steam-blue text-steam-topbar shadow" : "text-steam-muted hover:text-white"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GitBranch, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Desde GitHub" })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setActivePlatformTab("mobile"),
+							className: `min-h-[44px] px-2.5 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap ${activePlatformTab === "mobile" ? "bg-steam-pos text-steam-topbar shadow" : "text-steam-muted hover:text-white"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Móvil (Aquí)" })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setActivePlatformTab("windows"),
+							className: `min-h-[44px] px-2.5 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap ${activePlatformTab === "windows" ? "bg-steam-warn text-steam-topbar shadow" : "text-steam-muted hover:text-white"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: ".EXE (Aquí)" })]
+						})
+					]
 				}),
-				activePlatformTab === "mobile" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				activePlatformTab === "github" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "space-y-3 text-xs",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "bg-[#101822] border border-steam-blue/30 rounded-lg p-3.5 space-y-2.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-bold text-white",
+									children: "Compilación Automática en la Nube (GitHub Actions)"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] font-semibold text-steam-pos",
+									children: "Sin instalar SDKs en tu PC"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-steam-muted leading-relaxed",
+								children: [
+									"Este proyecto incluye un flujo automático que compila el",
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+										className: "text-white",
+										children: ".apk"
+									}),
+									" de Android, el",
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+										className: "text-white",
+										children: ".exe"
+									}),
+									" de Windows (instalador y portable) y el proyecto",
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+										className: "text-white",
+										children: "iOS"
+									}),
+									" en servidores de GitHub."
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ol", {
+								className: "space-y-2 text-steam-text leading-relaxed list-decimal list-inside",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+										"Sube tu proyecto a tu repositorio de",
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+											className: "text-white",
+											children: "GitHub"
+										}),
+										" (rama",
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+											className: "text-steam-blue",
+											children: "main"
+										}),
+										" o crea un tag",
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+											className: "text-steam-pos",
+											children: "v1.0.0"
+										}),
+										")."
+									] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+										"Abre la pestaña ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+											className: "text-white",
+											children: "Actions"
+										}),
+										" ",
+										"y selecciona",
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+											className: "text-steam-blue",
+											children: "Build & Release v1.0 (APK, EXE e iOS)"
+										}),
+										" ",
+										"(puedes pulsar ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("em", { children: "Run workflow" }),
+										" manualmente cuando quieras)."
+									] }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+										"Al terminar, baja los archivos desde",
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+											className: "text-white",
+											children: "Artifacts"
+										}),
+										" (o en",
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+											className: "text-steam-pos",
+											children: "Releases"
+										}),
+										" si subiste etiqueta):"
+									] })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-1 gap-2 pt-1",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "bg-steam-topbar border border-white/10 rounded-lg p-2.5 space-y-0.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-bold text-steam-pos",
+											children: "Android (.APK listo para instalar)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-[11px] text-steam-muted",
+											children: [
+												"Descarga ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+													className: "text-white",
+													children: "cisteks-android-apk"
+												}),
+												", descomprime e instala ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+													className: "text-steam-blue",
+													children: "Cisteks-Studio-Analysis-v1.0.apk"
+												}),
+												" en tu teléfono."
+											]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "bg-steam-topbar border border-white/10 rounded-lg p-2.5 space-y-0.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-bold text-steam-warn",
+											children: "Windows (.EXE Instalador + Portable)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-[11px] text-steam-muted",
+											children: [
+												"Descarga ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+													className: "text-white",
+													children: "cisteks-windows-exe"
+												}),
+												" y ejecuta el instalador o el `.exe` portable en Windows 10/11."
+											]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "bg-steam-topbar border border-white/10 rounded-lg p-2.5 space-y-0.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "font-bold text-steam-blue",
+											children: "iPhone / iPad (iOS)"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-[11px] text-steam-muted",
+											children: [
+												"Descarga ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+													className: "text-white",
+													children: "cisteks-ios-build"
+												}),
+												" (compilación sin firmar para Xcode/simulador) o instala hoy mismo sin Mac con ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+													className: "text-white",
+													children: "Safari → Compartir → Agregar a inicio"
+												}),
+												"."
+											]
+										})]
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "pt-1 space-y-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-[11px] text-steam-muted flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-3.5 h-3.5 text-steam-blue shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Comando para publicar Release automático con etiqueta:" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
+										className: "flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all",
+										children: releaseTagCmd
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => onCopyCommand(releaseTagCmd),
+										title: "Copiar comando de Release",
+										"aria-label": "Copiar comando de Release",
+										className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" })
+									})]
+								})]
+							})
+						]
+					})
+				}) : activePlatformTab === "mobile" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "space-y-3 text-xs",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "bg-[#101822] border border-steam-blue/25 rounded-lg p-3.5 space-y-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "font-bold text-white flex items-center justify-between gap-2",
+							className: "font-bold text-white flex flex-wrap items-center justify-between gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1. Instalación rápida en tu celular (PWA)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-[11px] font-medium text-steam-pos",
 								children: "Listo para usar hoy"
@@ -52517,11 +52789,11 @@ var ExeMobileModal = ({ isOpen, onClose, sharedAppUrl, appVersion, onCopyCommand
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "font-bold text-white",
-								children: "2. Compilar APK (Android Studio) e iOS (Xcode)"
+								children: "2. Descargar Kit APK (Android Studio) e iOS (Xcode) desde aquí"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-steam-muted leading-relaxed",
-								children: "Descarga el paquete Capacitor ya configurado con íconos v1.0, pantalla offline y la URL oficial para compilar el `.apk` en Android Studio o archivar en Xcode para iPhone/iPad."
+								children: "Descarga el paquete Capacitor ya configurado con íconos v1.0, pantalla offline y la URL oficial para abrir y compilar en Android Studio o Xcode."
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
@@ -52532,27 +52804,29 @@ var ExeMobileModal = ({ isOpen, onClose, sharedAppUrl, appVersion, onCopyCommand
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-1.5",
+									className: "flex items-center gap-1.5 min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-										className: "flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate",
+										className: "flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate",
 										children: capSyncAndroidCmd
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => onCopyCommand(capSyncAndroidCmd),
 										title: "Copiar comando Android",
-										className: "min-h-[36px] min-w-[36px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0",
+										"aria-label": "Copiar comando Android",
+										className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" })
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-1.5",
+									className: "flex items-center gap-1.5 min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-										className: "flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate",
+										className: "flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate",
 										children: capSyncIosCmd
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => onCopyCommand(capSyncIosCmd),
 										title: "Copiar comando iOS",
-										className: "min-h-[36px] min-w-[36px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0",
+										"aria-label": "Copiar comando iOS",
+										className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" })
 									})]
 								})]
@@ -52565,8 +52839,8 @@ var ExeMobileModal = ({ isOpen, onClose, sharedAppUrl, appVersion, onCopyCommand
 						className: "bg-[#101822] border border-steam-pos/30 rounded-lg p-3.5 space-y-2.5",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "font-bold text-white flex items-center justify-between gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1. Proyecto Electron Completo (.EXE NSIS + Portable)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-bold text-white flex flex-wrap items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1. Descargar Kit Electron .EXE desde aquí" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "text-[11px] font-medium text-steam-pos",
 									children: "Con ícono v1.0"
 								})]
@@ -52581,7 +52855,7 @@ var ExeMobileModal = ({ isOpen, onClose, sharedAppUrl, appVersion, onCopyCommand
 										children: "COMPILAR_EXE_WINDOWS.bat"
 									}),
 									" ",
-									"(o ejecuta el comando inferior) para generar el instalador y el `.exe` portable."
+									"(con Node.js instalado) para generar el instalador y el `.exe` portable."
 								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -52591,15 +52865,16 @@ var ExeMobileModal = ({ isOpen, onClose, sharedAppUrl, appVersion, onCopyCommand
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Descargar Kit Electron .EXE (.zip)" })]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2",
+								className: "flex items-center gap-2 min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-									className: "flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all",
+									className: "flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all",
 									children: electronBuildCmd
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => onCopyCommand(electronBuildCmd),
 									title: "Copiar comando Electron",
-									className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer",
+									"aria-label": "Copiar comando Electron",
+									className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" })
 								})]
 							})
@@ -52614,12 +52889,12 @@ var ExeMobileModal = ({ isOpen, onClose, sharedAppUrl, appVersion, onCopyCommand
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: onDownloadWindowsLauncher,
-								className: "btn-steam-blue min-h-[44px] py-2.5 px-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer whitespace-nowrap",
+								className: "btn-steam-blue min-h-[44px] py-2.5 px-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer text-center",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "App Directa (.cmd)" })]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: onDownloadStandaloneHtml,
-								className: "min-h-[44px] py-2.5 px-3 rounded-lg bg-steam-card hover:bg-steam-cardLight text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer whitespace-nowrap",
+								className: "min-h-[44px] py-2.5 px-3 rounded-lg bg-steam-card hover:bg-steam-cardLight text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer text-center",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4 text-steam-pos shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Resumen Offline (.html)" })]
 							})]
 						})]
@@ -52709,44 +52984,48 @@ var CommunityServerModal = ({ isOpen, user, posts, workProfiles, publishing, can
 	};
 	if (!isOpen) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto",
+		className: "fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "bg-steam-topbar border border-steam-blue/40 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl animate-modal overflow-hidden",
+			className: "bg-steam-topbar border border-steam-blue/40 rounded-2xl max-w-4xl w-full max-h-[92dvh] flex flex-col shadow-2xl animate-modal overflow-hidden",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-4 sm:p-5 border-b border-white/10 bg-[#12151a] flex flex-wrap items-center justify-between gap-3",
+					className: "p-3.5 sm:p-5 border-b border-white/10 bg-[#12151a] flex items-start justify-between gap-2.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3",
+						className: "flex items-center gap-3 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-10 h-10 rounded-xl bg-steam-blue/20 border border-steam-blue/40 flex items-center justify-center shrink-0",
+							className: "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-steam-blue/20 border border-steam-blue/40 flex items-center justify-center shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-5 h-5 text-steam-blue" })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 flex-wrap",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: "text-sm sm:text-base font-black uppercase tracking-wider text-white",
-								children: "Servidor Comunitario — Perfiles y Puntaje General"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "text-[10px] font-bold px-2 py-0.5 rounded bg-steam-posBg/40 text-steam-pos border border-steam-pos/30",
-								children: [
-									allAggregatedWorks.length,
-									" perfiles • ",
-									posts.length,
-									" reseñas"
-								]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 flex-wrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "text-sm sm:text-base font-black uppercase tracking-wider text-white",
+									children: "Servidor Comunitario"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-[11px] font-medium text-steam-pos tabular-nums",
+									children: [
+										allAggregatedWorks.length,
+										" perfiles · ",
+										posts.length,
+										" reseñas"
+									]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] text-steam-muted line-clamp-2",
+								children: "Encuentra o crea perfiles desde internet y suma tu calificación al consenso comunitario."
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-[11px] text-steam-muted",
-							children: "Encuentra o crea perfiles desde internet y suma tu calificación al consenso comunitario."
-						})] })]
+						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onClose,
-						className: "p-1.5 rounded-lg hover:bg-steam-cardLight text-steam-muted hover:text-white transition cursor-pointer",
+						"aria-label": "Cerrar Servidor Comunitario",
+						className: "min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-steam-cardLight text-steam-muted hover:text-white transition cursor-pointer shrink-0",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" })
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-4 border-b border-white/10 bg-steam-card/60 space-y-3",
+					className: "p-3 sm:p-4 border-b border-white/10 bg-steam-card/60 space-y-2.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[#101822] border border-steam-blue/25 rounded-xl p-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -52762,25 +53041,25 @@ var CommunityServerModal = ({ isOpen, user, posts, workProfiles, publishing, can
 							type: "button",
 							disabled: publishing || !canPublishActiveTab,
 							onClick: onPublishActiveTab,
-							className: "btn-steam-green px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer",
+							className: "btn-steam-green min-h-[42px] px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: publishing ? "Publicando..." : "Publicar Reseña Actual" })]
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onSignInGoogle,
-							className: "btn-steam-blue px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer",
+							className: "btn-steam-blue min-h-[42px] px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogIn, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Conectar con Google" })]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-col gap-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-col md:flex-row gap-2.5 items-stretch md:items-center justify-between",
+							className: "flex flex-col md:flex-row gap-2 items-stretch md:items-center justify-between",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "grid grid-cols-2 gap-1.5 bg-[#101822] p-1 rounded-lg border border-steam-cardLight shrink-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => setViewMode("ranking"),
-									className: `px-3 py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${viewMode === "ranking" ? "bg-steam-cardLight text-white shadow" : "text-steam-muted hover:text-white"}`,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Award, { className: "w-3.5 h-3.5 text-steam-pos" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									className: `min-h-[40px] px-3 py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${viewMode === "ranking" ? "bg-steam-cardLight text-white shadow" : "text-steam-muted hover:text-white"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Award, { className: "w-3.5 h-3.5 text-steam-pos shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 										"Perfiles (",
 										filteredAggregatedWorks.length,
 										")"
@@ -52788,17 +53067,17 @@ var CommunityServerModal = ({ isOpen, user, posts, workProfiles, publishing, can
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => setViewMode("feed"),
-									className: `px-3 py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${viewMode === "feed" ? "bg-steam-cardLight text-white shadow" : "text-steam-muted hover:text-white"}`,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-3.5 h-3.5 text-steam-blue" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									className: `min-h-[40px] px-3 py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${viewMode === "feed" ? "bg-steam-cardLight text-white shadow" : "text-steam-muted hover:text-white"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-3.5 h-3.5 text-steam-blue shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 										"Reseñas (",
 										filteredPosts.length,
 										")"
 									] })]
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-1 gap-2",
+								className: "flex flex-1 gap-2 min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "relative flex-1",
+									className: "relative flex-1 min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-3.5 h-3.5 text-steam-muted absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 										type: "text",
 										value: searchQuery,
@@ -52814,31 +53093,38 @@ var CommunityServerModal = ({ isOpen, user, posts, workProfiles, publishing, can
 											}
 										},
 										placeholder: "Buscar juego, cine, serie, libro, tienda, restaurante o web...",
-										className: "w-full bg-[#101822] border border-steam-cardLight focus:border-steam-blue rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-steam-muted/50 focus:outline-none"
+										className: "w-full min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-blue rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-steam-muted/50 focus:outline-none"
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									disabled: internetLoading,
 									onClick: handleSearchInternet,
 									title: "Buscar en internet para generar su perfil comunitario",
-									className: "btn-steam-blue px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shrink-0 shadow cursor-pointer",
-									children: [internetLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hidden sm:inline",
-										children: "Buscar en Internet"
-									})]
+									className: "btn-steam-blue min-h-[42px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shrink-0 shadow cursor-pointer",
+									children: [
+										internetLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "hidden sm:inline",
+											children: "Buscar en Internet"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "sm:hidden",
+											children: "Web"
+										})
+									]
 								})]
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center gap-1",
+							className: "flex items-center gap-1.5 overflow-x-auto tabs-scroll pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setCategoryFilter("ALL"),
-								className: `px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${categoryFilter === "ALL" ? "bg-steam-cardLight text-white border-steam-blue/50" : "bg-[#101822] text-steam-muted border-white/10 hover:text-white"}`,
+								className: `min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer whitespace-nowrap shrink-0 ${categoryFilter === "ALL" ? "bg-steam-cardLight text-white border-steam-blue/50" : "bg-[#101822] text-steam-muted border-white/10 hover:text-white"}`,
 								children: "Todos"
 							}), MEDIA_CATEGORIES.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setCategoryFilter(cat.key),
-								className: `px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${categoryFilter === cat.key ? "bg-steam-cardLight text-white border-steam-blue/50" : "bg-[#101822] text-steam-muted border-white/10 hover:text-white"}`,
+								className: `min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer whitespace-nowrap shrink-0 ${categoryFilter === cat.key ? "bg-steam-cardLight text-white border-steam-blue/50" : "bg-[#101822] text-steam-muted border-white/10 hover:text-white"}`,
 								children: [
 									cat.emoji,
 									" ",
@@ -53223,7 +53509,8 @@ var CommunityPostCard = ({ post, isAuthor, onDelete }) => {
 						type: "button",
 						onClick: onDelete,
 						title: "Eliminar mi publicación del servidor",
-						className: "p-1.5 rounded bg-[#101822] hover:bg-steam-negBg text-steam-muted hover:text-white transition cursor-pointer",
+						"aria-label": "Eliminar publicación",
+						className: "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg bg-[#101822] hover:bg-steam-negBg text-steam-muted hover:text-white transition cursor-pointer",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
 					})]
 				})]
@@ -53341,23 +53628,27 @@ var HistoryDrawer = ({ isOpen, initialTab, reviewsDb, onClose, onOpenWorkInTab, 
 		onClick: onClose,
 		className: "fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity"
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
-		className: `fixed top-0 right-0 h-full w-full max-w-md bg-steam-topbar border-l border-steam-cardLight z-50 transform transition-transform duration-300 flex flex-col shadow-2xl ${isOpen ? "translate-x-0" : "translate-x-full"}`,
+		className: `fixed top-0 right-0 h-[100dvh] w-full sm:max-w-md bg-steam-topbar border-l border-steam-cardLight z-50 transform transition-transform duration-300 flex flex-col shadow-2xl pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ${isOpen ? "translate-x-0" : "translate-x-full"}`,
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "p-4 border-b border-steam-cardLight flex items-center justify-between bg-[#12151a]",
+				className: "p-3.5 sm:p-4 border-b border-steam-cardLight flex items-center justify-between gap-2 bg-[#12151a]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Library, { className: "w-5 h-5 text-steam-blue" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						className: "font-bold text-white text-sm uppercase tracking-wider",
-						children: "Mis Obras / Historial"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-[10px] text-steam-muted",
-						children: "Cisteks Studio Analysis"
-					})] })]
+					className: "flex items-center gap-2 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Library, { className: "w-5 h-5 text-steam-blue shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "font-bold text-white text-sm uppercase tracking-wider truncate",
+							children: "Mis Obras / Historial"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[10px] text-steam-muted truncate",
+							children: "Cisteks Studio Analysis"
+						})]
+					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: onClose,
-					className: "p-1.5 rounded hover:bg-steam-cardLight text-steam-muted hover:text-white transition cursor-pointer",
+					"aria-label": "Cerrar historial",
+					className: "min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-steam-cardLight text-steam-muted hover:text-white transition cursor-pointer shrink-0",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" })
 				})]
 			}),
@@ -53366,25 +53657,31 @@ var HistoryDrawer = ({ isOpen, initialTab, reviewsDb, onClose, onOpenWorkInTab, 
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => setActiveTab("in_progress"),
-					className: `py-2 px-3 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${activeTab === "in_progress" ? "bg-steam-warn/20 text-steam-warn border border-steam-warn/40" : "bg-steam-card text-steam-muted border border-white/10 hover:text-white"}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hourglass, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-						"En Progreso (",
-						inProgressCount,
-						")"
-					] })]
+					className: `min-h-[44px] py-2 px-3 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${activeTab === "in_progress" ? "bg-steam-warn/20 text-steam-warn border border-steam-warn/40" : "bg-steam-card text-steam-muted border border-white/10 hover:text-white"}`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hourglass, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "truncate",
+						children: [
+							"En Progreso (",
+							inProgressCount,
+							")"
+						]
+					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => setActiveTab("completed"),
-					className: `py-2 px-3 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${activeTab === "completed" ? "bg-steam-posBg/30 text-steam-pos border border-steam-pos/40" : "bg-steam-card text-steam-muted border border-white/10 hover:text-white"}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trophy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-						"Terminadas (",
-						completedCount,
-						")"
-					] })]
+					className: `min-h-[44px] py-2 px-3 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${activeTab === "completed" ? "bg-steam-posBg/30 text-steam-pos border border-steam-pos/40" : "bg-steam-card text-steam-muted border border-white/10 hover:text-white"}`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trophy, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "truncate",
+						children: [
+							"Terminadas (",
+							completedCount,
+							")"
+						]
+					})]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "p-3 space-y-2 border-b border-white/5",
+				className: "p-3 space-y-2.5 border-b border-white/5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "relative",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-3.5 h-3.5 text-steam-muted absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
@@ -53392,19 +53689,19 @@ var HistoryDrawer = ({ isOpen, initialTab, reviewsDb, onClose, onOpenWorkInTab, 
 						value: searchQuery,
 						onChange: (e) => setSearchQuery(e.target.value),
 						placeholder: "Buscar por título, lugar, plataforma o categoría...",
-						className: "w-full bg-[#101822] border border-steam-cardLight focus:border-steam-blue rounded pl-8 pr-3 py-2 text-xs text-white placeholder-steam-muted/50 focus:outline-none"
+						className: "w-full min-h-[40px] bg-[#101822] border border-steam-cardLight focus:border-steam-blue rounded pl-8 pr-3 py-2 text-xs text-white placeholder-steam-muted/50 focus:outline-none"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center gap-1",
+					className: "flex items-center gap-1.5 overflow-x-auto tabs-scroll pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: () => setCategoryFilter("ALL"),
-						className: `px-2 py-1 rounded text-[11px] font-bold cursor-pointer ${categoryFilter === "ALL" ? "bg-steam-cardLight text-white" : "bg-[#101822] text-steam-muted hover:text-white"}`,
+						className: `min-h-[36px] px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer whitespace-nowrap shrink-0 ${categoryFilter === "ALL" ? "bg-steam-cardLight text-white" : "bg-[#101822] text-steam-muted hover:text-white"}`,
 						children: "Todos"
 					}), MEDIA_CATEGORIES.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => setCategoryFilter(cat.key),
-						className: `px-2 py-1 rounded text-[11px] font-bold cursor-pointer ${categoryFilter === cat.key ? "bg-steam-cardLight text-white" : "bg-[#101822] text-steam-muted hover:text-white"}`,
+						className: `min-h-[36px] px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer whitespace-nowrap shrink-0 ${categoryFilter === cat.key ? "bg-steam-cardLight text-white" : "bg-[#101822] text-steam-muted hover:text-white"}`,
 						children: [
 							cat.emoji,
 							" ",
@@ -53429,7 +53726,7 @@ var HistoryDrawer = ({ isOpen, initialTab, reviewsDb, onClose, onOpenWorkInTab, 
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-start justify-between gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0",
+									className: "min-w-0 flex-1",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center gap-1.5 flex-wrap",
@@ -53453,14 +53750,14 @@ var HistoryDrawer = ({ isOpen, initialTab, reviewsDb, onClose, onOpenWorkInTab, 
 											className: "text-[11px] text-steam-muted truncate",
 											children: [
 												sessionsCount,
-												" sesiones •",
+												" sesiones ·",
 												" ",
 												item.duration || "Sin progreso"
 											]
 										})
 									]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-right shrink-0",
+									className: "text-right shrink-0 tabular-nums",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "text-lg font-black text-white",
 										children: [scoreStr, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -53475,37 +53772,37 @@ var HistoryDrawer = ({ isOpen, initialTab, reviewsDb, onClose, onOpenWorkInTab, 
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => onOpenWorkInTab(item.id, false),
-									className: "py-1.5 px-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-[11px] font-bold transition cursor-pointer",
-									children: "Abrir en Pestaña Actual"
+									className: "min-h-[40px] py-2 px-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-[11px] font-bold transition cursor-pointer",
+									children: "Pestaña Actual"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => onOpenWorkInTab(item.id, true),
-									className: "py-1.5 px-2 rounded bg-steam-posBg/35 hover:bg-steam-posBg text-steam-pos hover:text-white text-[11px] font-bold transition cursor-pointer",
-									children: "Abrir en Nueva Pestaña"
+									className: "min-h-[40px] py-2 px-2 rounded bg-steam-posBg/35 hover:bg-steam-posBg text-steam-pos hover:text-white text-[11px] font-bold transition cursor-pointer",
+									children: "Nueva Pestaña"
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-1.5",
+								className: "flex flex-wrap items-center justify-between gap-1.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => onPublishWork(item),
 									title: "Publicar en el Servidor Comunitario",
-									className: "px-2 py-1 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-[11px] font-bold flex items-center gap-1 transition cursor-pointer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-3 h-3" }), " Publicar"]
+									className: "min-h-[38px] px-2.5 py-1.5 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-[11px] font-bold flex items-center gap-1 transition cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-3.5 h-3.5" }), " Publicar"]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center gap-1.5",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => onCopyClean(item.id),
 										title: "Copiar resultado",
-										className: "px-2 py-1 rounded bg-[#101822] hover:bg-steam-cardLight text-steam-text text-[11px] font-semibold flex items-center gap-1 cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3 h-3 text-steam-pos" }), " Copiar"]
+										className: "min-h-[38px] px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-steam-text text-[11px] font-semibold flex items-center gap-1 cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5 text-steam-pos" }), " Copiar"]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => onDeleteWork(item.id),
 										title: "Eliminar definitivamente",
-										className: "px-2 py-1 rounded bg-[#101822] hover:bg-steam-negBg text-steam-muted hover:text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3 h-3" }), " Borrar"]
+										className: "min-h-[38px] px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-negBg text-steam-muted hover:text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" }), " Borrar"]
 									})]
 								})]
 							})
@@ -53643,28 +53940,29 @@ var InteractiveTutorial = ({ isOpen, onComplete }) => {
 				width: 440
 			} : {
 				position: "fixed",
-				bottom: 16,
-				left: 16,
-				right: 16
+				bottom: "max(12px, env(safe-area-inset-bottom))",
+				left: 12,
+				right: 12
 			},
-			className: "bg-steam-topbar border border-steam-blue/60 rounded-2xl p-5 shadow-2xl space-y-3.5 animate-modal",
+			className: "bg-steam-topbar border border-steam-blue/60 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3 animate-modal max-h-[75dvh] overflow-y-auto",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start justify-between gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-1",
+						className: "space-y-1 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 							className: "inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-steam-blue/20 text-steam-blue border border-steam-blue/40",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3" }), currentStep.badge]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3 shrink-0" }), currentStep.badge]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-base font-black text-white leading-snug",
+							className: "text-sm sm:text-base font-black text-white leading-snug",
 							children: currentStep.title
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onComplete,
 						title: "Saltar tutorial",
-						className: "text-steam-muted hover:text-white p-1 rounded cursor-pointer shrink-0",
+						"aria-label": "Cerrar tutorial",
+						className: "min-h-[44px] min-w-[44px] flex items-center justify-center text-steam-muted hover:text-white rounded-lg cursor-pointer shrink-0 -mr-2 -mt-2",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 					})]
 				}),
@@ -53673,37 +53971,37 @@ var InteractiveTutorial = ({ isOpen, onComplete }) => {
 					children: currentStep.description
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex items-center gap-1 pt-1",
+					className: "flex items-center gap-1.5 pt-1 overflow-x-auto",
 					children: TUTORIAL_STEPS.map((s, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: () => setStepIndex(idx),
 						"aria-label": `Ir al paso ${idx + 1}`,
-						className: `h-1.5 rounded-full transition-all cursor-pointer ${idx === stepIndex ? "w-6 bg-steam-pos" : idx < stepIndex ? "w-2.5 bg-steam-blue/60" : "w-2 bg-white/15"}`
+						className: `h-2 rounded-full transition-all cursor-pointer shrink-0 ${idx === stepIndex ? "w-7 bg-steam-pos" : idx < stepIndex ? "w-3 bg-steam-blue/60" : "w-2.5 bg-white/15"}`
 					}, s.targetId))
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between gap-2 pt-1 border-t border-white/10",
+					className: "flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onComplete,
-						className: "text-[11px] font-semibold text-steam-muted hover:text-white transition cursor-pointer",
+						className: "min-h-[40px] px-2 text-[11px] font-semibold text-steam-muted hover:text-white transition cursor-pointer",
 						children: "Omitir tutorial"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2",
+						className: "flex items-center gap-2 ml-auto",
 						children: [stepIndex > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => setStepIndex((i) => Math.max(0, i - 1)),
-							className: "px-3 py-1.5 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold border border-white/10 flex items-center gap-1 transition cursor-pointer",
+							className: "min-h-[42px] px-3 py-2 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold border border-white/10 flex items-center gap-1 transition cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-3.5 h-3.5" }), "Anterior"]
 						}), isLast ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onComplete,
-							className: "btn-steam-green px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5" }), "¡Entendido, empezar!"]
+							className: "min-h-[42px] btn-steam-green px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5" }), "¡Entendido!"]
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => setStepIndex((i) => Math.min(TUTORIAL_STEPS.length - 1, i + 1)),
-							className: "btn-steam-blue px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center gap-1 shadow cursor-pointer",
+							className: "min-h-[42px] btn-steam-blue px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center gap-1 shadow cursor-pointer",
 							children: ["Siguiente", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-3.5 h-3.5" })]
 						})]
 					})]
@@ -53731,8 +54029,11 @@ function useOnlineStatus() {
 var OfflineIndicator = () => {
 	if (useOnlineStatus()) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg bg-[#4d3812] border border-steam-warn px-3 py-2 text-xs font-semibold text-steam-warn shadow-2xl",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WifiOff, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Modo sin conexión — Guardando localmente hasta recuperar red." })]
+		className: "fixed bottom-3 left-3 right-3 sm:right-auto sm:bottom-4 sm:left-4 z-50 flex items-center gap-2 rounded-lg bg-[#4d3812] border border-steam-warn px-3 py-2 text-xs font-semibold text-steam-warn shadow-2xl mb-[env(safe-area-inset-bottom)] max-w-md",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WifiOff, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "leading-snug",
+			children: "Modo sin conexión — Guardando localmente hasta recuperar red."
+		})]
 	});
 };
 // src/components/PWAInstallButton.tsx
@@ -53744,8 +54045,8 @@ var PWAInstallButton = ({ compact = false }) => {
 		type: "button",
 		onClick: install,
 		title: "Instalar Cisteks Studio Analysis como App en este dispositivo",
-		className: "btn-steam-green flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded text-xs font-extrabold uppercase tracking-wider shadow cursor-pointer",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: "btn-steam-green min-h-[42px] flex items-center justify-center gap-1.5 px-3 py-2 rounded text-xs font-extrabold uppercase tracking-wider shadow cursor-pointer whitespace-nowrap",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 			className: compact ? "hidden sm:inline" : "",
 			children: "Instalar App"
 		})]
@@ -53754,25 +54055,26 @@ var PWAInstallButton = ({ compact = false }) => {
 		type: "button",
 		onClick: () => setShowIOSGuide(true),
 		title: "Instalar en iPhone o iPad",
-		className: "flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/40 transition cursor-pointer",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: "min-h-[42px] flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/40 transition cursor-pointer whitespace-nowrap",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 			className: compact ? "hidden sm:inline" : "",
 			children: "Instalar iOS"
 		})]
 	}), showIOSGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-sm rounded-xl bg-steam-topbar border border-steam-blue/40 p-6 shadow-2xl space-y-4 animate-modal",
+			className: "w-full max-w-sm rounded-xl bg-steam-topbar border border-steam-blue/40 p-5 sm:p-6 shadow-2xl space-y-4 animate-modal max-h-[90dvh] overflow-y-auto",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between border-b border-white/10 pb-3",
+					className: "flex items-center justify-between gap-2 border-b border-white/10 pb-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 						className: "text-sm font-black uppercase tracking-wider text-white",
 						children: "Instalar en iPhone / iPad"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: () => setShowIOSGuide(false),
-						className: "text-steam-muted hover:text-white p-1 rounded cursor-pointer",
+						"aria-label": "Cerrar guía iOS",
+						className: "min-h-[44px] min-w-[44px] flex items-center justify-center text-steam-muted hover:text-white rounded-lg cursor-pointer shrink-0",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
 					})]
 				}),
@@ -53809,7 +54111,7 @@ var PWAInstallButton = ({ compact = false }) => {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => setShowIOSGuide(false),
-					className: "w-full btn-steam-blue py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider cursor-pointer",
+					className: "w-full min-h-[44px] btn-steam-blue py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider cursor-pointer",
 					children: "Entendido"
 				})
 			]
@@ -53901,6 +54203,7 @@ function DashboardApp() {
 	});
 	const [showBackupModal, setShowBackupModal] = (0, import_react.useState)(false);
 	const [showExeModal, setShowExeModal] = (0, import_react.useState)(false);
+	const [mobileMenuOpen, setMobileMenuOpen] = (0, import_react.useState)(false);
 	const [showCommunityModal, setShowCommunityModal] = (0, import_react.useState)(false);
 	const [communityPosts, setCommunityPosts] = (0, import_react.useState)([]);
 	const [workProfiles, setWorkProfiles] = (0, import_react.useState)([]);
@@ -55056,15 +55359,15 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 		className: "min-h-screen flex flex-col",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-				className: "bg-steam-topbar border-b border-black/60 sticky top-0 z-40 shadow-xl",
+				className: "bg-steam-topbar border-b border-black/60 sticky top-0 z-40 shadow-xl pt-[env(safe-area-inset-top)]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2",
+					className: "max-w-7xl mx-auto px-3 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3 min-w-0",
+						className: "flex items-center gap-2 sm:gap-3 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-10 h-10 rounded-lg bg-gradient-to-br from-[#2a475e] to-[#101822] border border-steam-blue/40 flex items-center justify-center shadow-md shrink-0",
+							className: "w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-[#2a475e] to-[#101822] border border-steam-blue/40 flex items-center justify-center shadow-md shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-								className: "w-6 h-6",
+								className: "w-5 h-5 sm:w-6 sm:h-6",
 								viewBox: "0 0 32 32",
 								fill: "none",
 								xmlns: "http://www.w3.org/2000/svg",
@@ -55104,7 +55407,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-black tracking-wide text-white text-sm sm:text-lg uppercase truncate",
+									className: "font-black tracking-wide text-white text-xs sm:text-lg uppercase truncate",
 									children: [
 										"CISTEKS",
 										" ",
@@ -55118,44 +55421,57 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 									children: "v1.0"
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "flex items-center gap-2 text-[11px] text-steam-muted",
+								className: "flex items-center gap-2 text-[10px] sm:text-[11px] text-steam-muted truncate",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "inline-flex items-center gap-1.5 text-steam-pos font-medium",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `w-2 h-2 rounded-full ${cloudSyncing ? "bg-steam-blue animate-ping" : "bg-steam-pos animate-pulse"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: cloudSyncing ? "Sincronizando nube..." : autosaveTimeText })]
+									className: "inline-flex items-center gap-1.5 text-steam-pos font-medium truncate",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `w-1.5 h-1.5 rounded-full shrink-0 ${cloudSyncing ? "bg-steam-blue animate-ping" : "bg-steam-pos"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: cloudSyncing ? "Sincronizando nube..." : autosaveTimeText
+									})]
 								})
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-tour": "tour-community-header",
 						className: "flex items-center gap-1.5 sm:gap-2 shrink-0",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								"data-tour": "tour-new-review",
-								onClick: requestNewReview,
-								title: "Iniciar nueva reseña en esta pestaña (solicita guardar o cerrar la actual)",
-								className: "btn-steam-green flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded text-xs font-extrabold uppercase tracking-wider shadow cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilePlus2, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "hidden sm:inline",
-									children: "+ Nueva Reseña"
-								})]
+								onClick: () => {
+									setMobileMenuOpen(false);
+									requestNewReview();
+								},
+								title: "Iniciar nueva reseña en esta pestaña",
+								className: "btn-steam-green min-h-[40px] sm:min-h-[42px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded text-xs font-extrabold uppercase tracking-wider shadow cursor-pointer whitespace-nowrap",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilePlus2, { className: "w-4 h-4 shrink-0" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "hidden sm:inline",
+										children: "+ Nueva Reseña"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "sm:hidden",
+										children: "Nueva"
+									})
+								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-tour": "tour-community-header",
-								className: "flex items-center gap-1.5 sm:gap-2",
+								className: "hidden md:flex items-center gap-1.5 lg:gap-2",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => setShowCommunityModal(true),
 										title: "Servidor Comunitario: ver análisis de otros usuarios y Puntaje General",
-										className: "flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/40 transition shadow cursor-pointer",
+										className: "min-h-[42px] flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded bg-steam-blue/20 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/40 transition shadow cursor-pointer whitespace-nowrap",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-4 h-4" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-4 h-4 shrink-0" }),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "hidden lg:inline",
 												children: "Comunidad"
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "bg-steam-topbar text-steam-pos px-1.5 py-0.2 rounded-full text-[11px] font-extrabold",
+												className: "bg-steam-topbar text-steam-pos px-1.5 py-0.2 rounded-full text-[11px] font-extrabold tabular-nums",
 												children: communityPosts.length
 											})
 										]
@@ -55167,15 +55483,12 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 											isOpen: !prev.isOpen
 										})),
 										title: "Ver obras en progreso e historial completado",
-										className: "flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-cardLight hover:bg-steam-blue hover:text-steam-topbar text-xs font-bold text-white border border-white/10 transition shadow cursor-pointer",
+										className: "min-h-[42px] flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded bg-steam-cardLight hover:bg-steam-blue hover:text-steam-topbar text-xs font-bold text-white border border-white/10 transition shadow cursor-pointer whitespace-nowrap",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Library, { className: "w-4 h-4" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Library, { className: "w-4 h-4 shrink-0" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Mis Obras" }),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "hidden md:inline",
-												children: "Mis Obras"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "bg-steam-topbar text-steam-blue px-1.5 py-0.2 rounded-full text-[11px] font-extrabold",
+												className: "bg-steam-topbar text-steam-blue px-1.5 py-0.2 rounded-full text-[11px] font-extrabold tabular-nums",
 												children: reviewsDb.length
 											})
 										]
@@ -55184,8 +55497,8 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 										type: "button",
 										onClick: () => setShowBackupModal(true),
 										title: "Guardar externamente o restaurar historial en otra PC",
-										className: "flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-warn/15 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-bold border border-steam-warn/40 transition shadow cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardDriveDownload, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "min-h-[42px] flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded bg-steam-warn/15 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-bold border border-steam-warn/40 transition shadow cursor-pointer whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardDriveDownload, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "hidden xl:inline",
 											children: "Respaldo"
 										})]
@@ -55194,8 +55507,8 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 										type: "button",
 										onClick: () => setShowExeModal(true),
 										title: "Instalar en Android, iOS o crear .EXE para Windows",
-										className: "flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/30 transition cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MonitorSmartphone, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "min-h-[42px] flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-bold border border-steam-blue/30 transition cursor-pointer whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MonitorSmartphone, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "hidden xl:inline",
 											children: ".EXE / Móvil"
 										})]
@@ -55204,21 +55517,22 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 										type: "button",
 										onClick: () => setShowTutorial(true),
 										title: "Abrir tutorial interactivo paso a paso",
-										className: "p-2 rounded bg-[#101822] hover:bg-steam-cardLight text-steam-muted hover:text-white border border-white/10 transition cursor-pointer",
+										"aria-label": "Abrir tutorial",
+										className: "min-h-[42px] min-w-[42px] flex items-center justify-center rounded bg-[#101822] hover:bg-steam-cardLight text-steam-muted hover:text-white border border-white/10 transition cursor-pointer",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleQuestionMark, { className: "w-4 h-4" })
-									})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { compact: true })
 								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, { compact: true }),
 							authReady && (user ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1.5 bg-[#101822] border border-steam-pos/40 rounded px-2 py-1",
+								className: "flex items-center gap-1 bg-[#101822] border border-steam-pos/40 rounded px-1.5 py-1 min-h-[40px]",
 								children: [
 									user.photoURL ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 										src: user.photoURL,
 										alt: user.displayName || "Google",
-										className: "w-6 h-6 rounded-full object-cover",
+										className: "w-6 h-6 rounded-full object-cover shrink-0",
 										referrerPolicy: "no-referrer"
-									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "w-4 h-4 text-steam-pos" }),
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "w-4 h-4 text-steam-pos shrink-0" }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "hidden lg:inline text-xs font-bold text-white max-w-[95px] truncate",
 										children: user.displayName?.split(" ")[0] || "Google"
@@ -55227,7 +55541,8 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 										type: "button",
 										onClick: handleSignOutToGuest,
 										title: "Cerrar sesión de Google (volver a Modo Invitado)",
-										className: "p-1 rounded hover:bg-steam-negBg text-steam-muted hover:text-white transition cursor-pointer",
+										"aria-label": "Cerrar sesión de Google",
+										className: "min-h-[32px] min-w-[32px] flex items-center justify-center rounded hover:bg-steam-negBg text-steam-muted hover:text-white transition cursor-pointer",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "w-3.5 h-3.5" })
 									})
 								]
@@ -55235,74 +55550,166 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 								type: "button",
 								disabled: authBusy,
 								onClick: handleSignInGoogle,
-								title: "Iniciar sesión con Google para guardar en la nube (actualmente en Modo Invitado)",
-								className: "flex items-center gap-1.5 px-2.5 py-2 rounded bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold border border-white/15 transition cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogIn, { className: "w-3.5 h-3.5 text-steam-blue" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								title: "Iniciar sesión con Google para guardar en la nube",
+								className: "min-h-[40px] sm:min-h-[42px] flex items-center justify-center gap-1.5 px-2.5 rounded bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold border border-white/15 transition cursor-pointer whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogIn, { className: "w-3.5 h-3.5 text-steam-blue shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "hidden sm:inline",
-									children: authBusy ? "Conectando..." : "Google / Invitado"
+									children: authBusy ? "Conectando..." : "Google"
 								})]
-							}))
+							})),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setMobileMenuOpen((prev) => !prev),
+								"aria-label": mobileMenuOpen ? "Cerrar menú" : "Abrir menú de herramientas",
+								"aria-expanded": mobileMenuOpen,
+								className: "md:hidden min-h-[42px] min-w-[42px] flex items-center justify-center rounded bg-[#101822] hover:bg-steam-cardLight text-steam-blue border border-steam-blue/35 transition cursor-pointer",
+								children: mobileMenuOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-5 h-5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, { className: "w-5 h-5" })
+							})
 						]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-tour": "tour-tabs",
-					className: "bg-[#101822] border-t border-white/10",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 py-1.5 overflow-x-auto tabs-scroll",
+				}), mobileMenuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "md:hidden border-t border-white/10 bg-[#101822] px-3 py-3 space-y-2 shadow-2xl animate-modal",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-2 gap-2",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[10px] font-extrabold uppercase tracking-wider text-steam-muted mr-1 shrink-0 hidden sm:inline",
-								children: "Pestañas Activas:"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "flex items-center gap-1.5",
-								children: workspace.tabs.map((tab, index) => {
-									const isActive = index === workspace.activeTabIndex;
-									const emoji = getCategoryEmoji(tab.category);
-									const label = (tab.title || "").trim() || `Nuevo Análisis #${index + 1}`;
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										onClick: () => switchToTab(index),
-										className: `group flex items-center gap-2 px-3 py-1.5 rounded-t-md border text-xs font-semibold cursor-pointer transition max-w-[210px] shrink-0 ${isActive ? "bg-steam-card border-steam-blue/60 text-white shadow-md" : "bg-steam-topbar/80 border-white/10 text-steam-muted hover:text-white hover:bg-steam-card/60"}`,
-										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "shrink-0",
-												children: emoji
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: `w-1.5 h-1.5 rounded-full shrink-0 ${tab.isCompleted ? "bg-steam-pos" : "bg-steam-warn"}`,
-												title: tab.isCompleted ? "Completado" : "En progreso"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "truncate",
-												children: label
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												onClick: (e) => {
-													e.stopPropagation();
-													requestCloseTab(index);
-												},
-												title: "Cerrar pestaña",
-												className: "ml-1 w-4 h-4 rounded hover:bg-steam-negBg hover:text-white flex items-center justify-center text-[13px] leading-none transition cursor-pointer",
-												children: "×"
-											})
-										]
-									}, tab.id);
-								})
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									setMobileMenuOpen(false);
+									setShowCommunityModal(true);
+								},
+								className: "min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-steam-blue/15 text-steam-blue border border-steam-blue/35 text-xs font-bold cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "flex items-center gap-2 min-w-0 truncate",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: "Comunidad"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] font-extrabold text-steam-pos tabular-nums",
+									children: communityPosts.length
+								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
-								onClick: () => createNewTab(true),
-								title: "Abrir una nueva pestaña paralela sin cerrar las actuales",
-								className: "flex items-center gap-1 px-2.5 py-1.5 rounded bg-steam-card hover:bg-steam-cardLight text-steam-blue hover:text-white text-xs font-bold border border-steam-blue/30 transition shrink-0 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Nueva Pestaña" })]
+								onClick: () => {
+									setMobileMenuOpen(false);
+									setHistoryDrawer((prev) => ({
+										...prev,
+										isOpen: true
+									}));
+								},
+								className: "min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-steam-cardLight text-white border border-white/15 text-xs font-bold cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "flex items-center gap-2 min-w-0 truncate",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Library, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: "Mis Obras"
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] font-extrabold text-steam-blue tabular-nums",
+									children: reviewsDb.length
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									setMobileMenuOpen(false);
+									setShowExeModal(true);
+								},
+								className: "min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-lg bg-steam-posBg/25 text-steam-pos border border-steam-pos/35 text-xs font-bold cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MonitorSmartphone, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: "APK / iOS / .EXE"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									setMobileMenuOpen(false);
+									setShowBackupModal(true);
+								},
+								className: "min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-lg bg-steam-warn/15 text-steam-warn border border-steam-warn/35 text-xs font-bold cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardDriveDownload, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: "Respaldo"
+								})]
 							})
 						]
-					})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-2 pt-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								setMobileMenuOpen(false);
+								setShowTutorial(true);
+							},
+							className: "min-h-[42px] flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-steam-card text-steam-text border border-white/10 text-xs font-bold cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleQuestionMark, { className: "w-4 h-4 text-steam-blue shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tutorial Paso a Paso" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {})]
+					})]
 				})]
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+				"aria-label": "Pestañas activas",
+				"data-tour": "tour-tabs",
+				className: "bg-[#101822] border-b border-white/10 md:sticky md:top-16 md:z-30",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1.5 py-1.5 overflow-x-auto tabs-scroll",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[10px] font-extrabold uppercase tracking-wider text-steam-muted mr-1 shrink-0 hidden sm:inline",
+							children: "Pestañas Activas:"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex items-center gap-1.5",
+							children: workspace.tabs.map((tab, index) => {
+								const isActive = index === workspace.activeTabIndex;
+								const emoji = getCategoryEmoji(tab.category);
+								const label = (tab.title || "").trim() || `Nuevo Análisis #${index + 1}`;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									onClick: () => switchToTab(index),
+									className: `group min-h-[40px] flex items-center gap-1.5 pl-3 pr-1 py-1 rounded-t-md border text-xs font-semibold cursor-pointer transition max-w-[195px] sm:max-w-[220px] shrink-0 ${isActive ? "bg-steam-card border-steam-blue/60 text-white shadow-md" : "bg-steam-topbar/80 border-white/10 text-steam-muted hover:text-white hover:bg-steam-card/60"}`,
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "shrink-0",
+											children: emoji
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: `w-1.5 h-1.5 rounded-full shrink-0 ${tab.isCompleted ? "bg-steam-pos" : "bg-steam-warn"}`,
+											title: tab.isCompleted ? "Completado" : "En progreso"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "truncate",
+											children: label
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: (e) => {
+												e.stopPropagation();
+												requestCloseTab(index);
+											},
+											title: "Cerrar pestaña",
+											"aria-label": `Cerrar pestaña ${label}`,
+											className: "min-w-[32px] min-h-[32px] rounded hover:bg-steam-negBg hover:text-white flex items-center justify-center text-sm leading-none transition cursor-pointer shrink-0",
+											children: "×"
+										})
+									]
+								}, tab.id);
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => createNewTab(true),
+							title: "Abrir una nueva pestaña paralela sin cerrar las actuales",
+							className: "min-h-[40px] flex items-center gap-1 px-3 py-1.5 rounded bg-steam-card hover:bg-steam-cardLight text-steam-blue hover:text-white text-xs font-bold border border-steam-blue/30 transition shrink-0 cursor-pointer whitespace-nowrap",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Nueva Pestaña" })]
+						})
+					]
+				})
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none",
+				className: "fixed bottom-16 sm:bottom-5 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-50 flex flex-col gap-2 pointer-events-none pb-[env(safe-area-inset-bottom)]",
 				children: toasts.map((t) => {
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-lg border shadow-2xl text-xs font-semibold animate-modal ${{
@@ -55316,63 +55723,56 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-				className: "max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 w-full flex-1",
+				className: "max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 sm:space-y-6 w-full flex-1",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "bg-steam-card/90 border border-steam-blue/25 rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-lg",
+						className: "bg-steam-card/90 border border-steam-blue/25 rounded-lg p-3.5 sm:px-4 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-3 min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "w-9 h-9 rounded-lg bg-steam-blue/15 border border-steam-blue/30 flex items-center justify-center shrink-0 text-base",
 								children: getCategoryEmoji(activeTab.category)
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0",
+								className: "min-w-0 flex-1",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center gap-2 flex-wrap",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "text-xs sm:text-sm font-bold text-white truncate",
-											children: activeTab.title.trim() ? `${activeTab.title.trim()} (${activeTab.category})` : `Nuevo Análisis (Pestaña ${workspace.activeTabIndex + 1})`
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "text-[10px] font-bold px-2 py-0.5 rounded bg-[#101822] text-steam-blue border border-steam-blue/20",
-											children: [
-												activeTab.sessions.length,
-												" ",
-												activeTab.sessions.length === 1 ? "sesión" : "sesiones"
-											]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "text-[10px] font-semibold px-2 py-0.5 rounded bg-steam-cardLight/60 text-steam-text",
-											children: [
-												workspace.tabs.length,
-												" ",
-												workspace.tabs.length === 1 ? "pestaña abierta" : "pestañas abiertas"
-											]
-										}),
-										user ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "text-[10px] font-bold px-2 py-0.5 rounded bg-steam-posBg/35 text-steam-pos border border-steam-pos/30 inline-flex items-center gap-1",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cloud, { className: "w-3 h-3" }), " Cuenta Google"]
-										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "text-[10px] font-bold px-2 py-0.5 rounded bg-steam-warn/15 text-steam-warn border border-steam-warn/30 inline-flex items-center gap-1",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserCheck, { className: "w-3 h-3" }), " Modo Invitado"]
-										})
-									]
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-xs sm:text-sm font-bold text-white truncate max-w-full",
+										children: activeTab.title.trim() ? `${activeTab.title.trim()} (${activeTab.category})` : `Nuevo Análisis (Pestaña ${workspace.activeTabIndex + 1})`
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-[11px] font-medium text-steam-muted tabular-nums",
+										children: [
+											activeTab.sessions.length,
+											" ",
+											activeTab.sessions.length === 1 ? "sesión" : "sesiones",
+											" ·",
+											" ",
+											workspace.tabs.length,
+											" ",
+											workspace.tabs.length === 1 ? "pestaña" : "pestañas",
+											" ·",
+											" ",
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: user ? "text-steam-pos" : "text-steam-warn",
+												children: user ? "Google Sync" : "Invitado"
+											})
+										]
+									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "text-[11px] text-steam-muted truncate",
-									children: "Puedes mantener abiertas varias pestañas (ej. una serie y un videojuego a la vez). Todo se guarda automáticamente."
+									children: "Puedes mantener varias pestañas abiertas a la vez. Todo se guarda automáticamente."
 								})]
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 shrink-0",
+							className: "grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setHistoryDrawer({
 									isOpen: true,
 									tab: "in_progress"
 								}),
-								className: "px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-xs font-semibold text-steam-warn border border-steam-warn/30 transition flex items-center gap-1.5 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hourglass, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								className: "min-h-[42px] px-3 py-2 rounded bg-[#101822] hover:bg-steam-cardLight text-xs font-semibold text-steam-warn border border-steam-warn/30 transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hourglass, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 									"En Progreso (",
 									inProgressCount,
 									")"
@@ -55383,8 +55783,8 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 									isOpen: true,
 									tab: "completed"
 								}),
-								className: "px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-xs font-semibold text-steam-pos border border-steam-pos/30 transition flex items-center gap-1.5 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trophy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								className: "min-h-[42px] px-3 py-2 rounded bg-[#101822] hover:bg-steam-cardLight text-xs font-semibold text-steam-pos border border-steam-pos/30 transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trophy, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 									"Historial (",
 									completedCount,
 									")"
@@ -55461,7 +55861,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 															type: "button",
 															disabled: fichaSearchLoading,
 															onClick: handleSearchInternetForFicha,
-															className: "btn-steam-blue px-3.5 py-2.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer",
+															className: "btn-steam-blue min-h-[44px] px-3.5 py-2.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer",
 															children: [fichaSearchLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Buscar en Internet" })]
 														})]
 													}),
@@ -55479,17 +55879,17 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 														})]
 													}),
 													titleDropdownOpen && (matchingCommunityWorks.length > 0 || (activeTab.title || "").trim().length >= 2 || fichaSearchLoading || fichaInternetResults !== null || fichaSearchError) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-														className: "absolute left-0 right-0 top-full mt-1.5 z-30 bg-steam-topbar border border-steam-blue/50 rounded-xl shadow-2xl overflow-hidden max-h-96 flex flex-col",
+														className: "absolute left-0 right-0 top-full mt-1.5 z-30 bg-steam-topbar border border-steam-blue/50 rounded-xl shadow-2xl overflow-hidden max-h-[65dvh] sm:max-h-96 flex flex-col",
 														children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-															className: "overflow-y-auto divide-y divide-white/10",
+															className: "overflow-y-auto divide-y divide-white/10 overscroll-contain",
 															children: [
 																matchingCommunityWorks.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 																	className: "p-2 space-y-1",
 																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																		className: "px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-steam-blue flex items-center justify-between",
+																		className: "px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-steam-blue flex flex-wrap items-center justify-between gap-1",
 																		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Perfiles existentes en Comunidad" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 																			className: "text-steam-muted font-normal",
-																			children: "Clic para vincular y sumar tu nota"
+																			children: "Toca para vincular"
 																		})]
 																	}), matchingCommunityWorks.map((work) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 																		type: "button",
@@ -55503,19 +55903,22 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																			});
 																			showToast(`Vinculado al perfil comunitario "${work.title}".`, "success");
 																		},
-																		className: "w-full text-left px-2.5 py-2 rounded-lg hover:bg-steam-cardLight/70 transition flex items-center justify-between gap-2 cursor-pointer",
+																		className: "w-full min-h-[44px] text-left px-2.5 py-2 rounded-lg hover:bg-steam-cardLight/70 transition flex items-center justify-between gap-2 cursor-pointer",
 																		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																			className: "min-w-0",
+																			className: "min-w-0 flex-1",
 																			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																				className: "flex items-center gap-1.5",
+																				className: "flex items-center gap-1.5 min-w-0",
 																				children: [
-																					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: getCategoryEmoji(work.category) }),
+																					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																						className: "shrink-0",
+																						children: getCategoryEmoji(work.category)
+																					}),
 																					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 																						className: "text-xs font-bold text-white truncate",
 																						children: work.title
 																					}),
 																					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																						className: "text-[10px] px-1.5 py-0.2 rounded bg-[#101822] text-steam-blue border border-steam-blue/25",
+																						className: "text-[10px] px-1.5 py-0.2 rounded bg-[#101822] text-steam-blue border border-steam-blue/25 shrink-0",
 																						children: work.category
 																					})
 																				]
@@ -55524,7 +55927,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																				children: [work.profile?.platform, work.profile?.genre].filter(Boolean).join(" · ")
 																			})]
 																		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-																			className: "text-right shrink-0 text-[11px] font-bold",
+																			className: "text-right shrink-0 text-[11px] font-bold tabular-nums",
 																			children: work.averageScore10 !== null ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 																				className: "text-steam-pos",
 																				children: [
@@ -55548,15 +55951,15 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																		onMouseDown: (e) => e.preventDefault(),
 																		disabled: fichaSearchLoading,
 																		onClick: handleSearchInternetForFicha,
-																		className: "w-full text-left px-3 py-2 rounded-lg bg-steam-blue/15 hover:bg-steam-blue/25 border border-steam-blue/35 text-xs font-bold text-steam-blue flex items-center justify-between gap-2 transition cursor-pointer",
+																		className: "w-full min-h-[44px] text-left px-3 py-2 rounded-lg bg-steam-blue/15 hover:bg-steam-blue/25 border border-steam-blue/35 text-xs font-bold text-steam-blue flex items-center justify-between gap-2 transition cursor-pointer",
 																		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-																			className: "flex items-center gap-2 truncate",
+																			className: "flex items-center gap-2 min-w-0 truncate",
 																			children: [fichaSearchLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 																				className: "truncate",
 																				children: [
 																					"Buscar \"",
 																					activeTab.title.trim(),
-																					"\" en internet y generar perfil"
+																					"\" en internet"
 																				]
 																			})]
 																		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -55582,7 +55985,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																		className: "px-2 py-2 text-xs text-steam-muted",
 																		children: "No se encontraron coincidencias verificables en internet."
 																	}) : fichaInternetResults.map((cand, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																		className: "bg-steam-card border border-white/10 rounded-lg p-2.5 flex items-start justify-between gap-2.5",
+																		className: "bg-steam-card border border-white/10 rounded-lg p-2.5 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5",
 																		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 																			className: "min-w-0 flex-1 space-y-1",
 																			children: [
@@ -55613,7 +56016,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																			type: "button",
 																			onMouseDown: (e) => e.preventDefault(),
 																			onClick: () => handleCreateOrSelectInternetProfile(cand),
-																			className: "btn-steam-green px-2.5 py-1.5 rounded text-[11px] font-bold shrink-0 cursor-pointer",
+																			className: "btn-steam-green min-h-[40px] px-3 py-2 rounded text-[11px] font-bold shrink-0 cursor-pointer w-full sm:w-auto",
 																			children: "Usar y Crear Perfil"
 																		})]
 																	}, `${cand.title}_${idx}`))]
@@ -55633,7 +56036,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 													children: MEDIA_CATEGORIES.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 														type: "button",
 														onClick: () => handleSetCategory(c.key),
-														className: `py-1.5 px-2 rounded text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer ${activeTab.category === c.key ? "bg-steam-cardLight text-white shadow border border-steam-blue/40" : "text-steam-muted hover:text-white border border-transparent"}`,
+														className: `min-h-[42px] py-1.5 px-2 rounded text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer ${activeTab.category === c.key ? "bg-steam-cardLight text-white shadow border border-steam-blue/40" : "text-steam-muted hover:text-white border border-transparent"}`,
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: c.emoji }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 															className: "truncate",
 															children: c.shortLabel
@@ -55808,7 +56211,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Incluir bitácora en compilación manual" })]
 													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 														type: "submit",
-														className: "bg-steam-warn/90 hover:bg-steam-warn text-steam-topbar px-4 py-1.5 rounded text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow transition cursor-pointer",
+														className: "w-full sm:w-auto min-h-[42px] bg-steam-warn/90 hover:bg-steam-warn text-steam-topbar px-4 py-2 rounded text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow transition cursor-pointer",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CirclePlus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Registrar Sesión" })]
 													})]
 												})
@@ -55836,30 +56239,31 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 															}),
 															/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 																className: "text-[10px] text-steam-muted",
-																children: ["• ", ses.date]
+																children: ["· ", ses.date]
 															})
 														]
 													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-														className: "flex items-center gap-1",
+														className: "flex flex-wrap items-center gap-1.5",
 														children: [
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 																type: "button",
 																onClick: () => handleConvertSessionToPoint(ses.id, "pos"),
-																className: "px-2 py-0.5 rounded bg-steam-posBg/40 hover:bg-steam-posBg text-steam-pos hover:text-white text-[10px] font-bold border border-steam-pos/30 transition cursor-pointer",
+																className: "min-h-[36px] px-2.5 py-1 rounded bg-steam-posBg/40 hover:bg-steam-posBg text-steam-pos hover:text-white text-[11px] font-bold border border-steam-pos/30 transition cursor-pointer",
 																children: "+ Positivo"
 															}),
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 																type: "button",
 																onClick: () => handleConvertSessionToPoint(ses.id, "neg"),
-																className: "px-2 py-0.5 rounded bg-steam-negBg/40 hover:bg-steam-negBg text-steam-neg hover:text-white text-[10px] font-bold border border-steam-neg/30 transition cursor-pointer",
+																className: "min-h-[36px] px-2.5 py-1 rounded bg-steam-negBg/40 hover:bg-steam-negBg text-steam-neg hover:text-white text-[11px] font-bold border border-steam-neg/30 transition cursor-pointer",
 																children: "+ Negativo"
 															}),
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 																type: "button",
 																onClick: () => handleDeleteSession(ses.id),
 																title: "Eliminar sesión",
-																className: "p-1 rounded text-steam-muted hover:text-steam-neg transition cursor-pointer",
-																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
+																"aria-label": "Eliminar sesión",
+																className: "min-h-[36px] min-w-[36px] flex items-center justify-center rounded text-steam-muted hover:text-steam-neg transition cursor-pointer",
+																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
 															})
 														]
 													})]
@@ -55904,14 +56308,14 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 													value: inputPosText,
 													onChange: (e) => setInputPosText(e.target.value),
 													placeholder: "Ej. Combate táctico profundo y jefes memorables...",
-													className: "flex-1 bg-[#101822] border border-steam-cardLight focus:border-steam-pos rounded px-3 py-2 text-sm text-white placeholder-steam-muted/50 focus:outline-none"
+													className: "flex-1 min-w-0 min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-pos rounded px-3 py-2 text-sm text-white placeholder-steam-muted/50 focus:outline-none"
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 													className: "flex gap-2",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
 														"aria-label": "Peso positivo",
 														value: inputPosWeight,
 														onChange: (e) => setInputPosWeight(Number(e.target.value)),
-														className: "bg-[#101822] border border-steam-cardLight focus:border-steam-pos rounded px-2.5 py-2 text-xs font-semibold text-steam-pos focus:outline-none cursor-pointer",
+														className: "flex-1 sm:flex-none min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-pos rounded px-2.5 py-2 text-xs font-semibold text-steam-pos focus:outline-none cursor-pointer",
 														children: [
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 																value: 1,
@@ -55936,7 +56340,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 														]
 													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 														type: "submit",
-														className: "btn-steam-green px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1 shrink-0 shadow cursor-pointer",
+														className: "btn-steam-green min-h-[42px] px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1 shrink-0 shadow cursor-pointer",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), " Agregar"]
 													})]
 												})]
@@ -55947,13 +56351,13 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 													className: "text-xs text-steam-muted/70 italic py-2 px-3 bg-[#101822]/50 rounded border border-white/5",
 													children: "Sin puntos positivos registrados."
 												}) : activeTab.positives.map((pt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-													className: "flex items-center justify-between gap-2 bg-[#101822] border border-steam-pos/25 rounded px-3 py-1.5",
-													children: [
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#101822] border border-steam-pos/25 rounded px-3 py-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "flex items-center gap-2 flex-1 min-w-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 															className: "text-steam-pos font-bold shrink-0",
 															children: "+"
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 															type: "text",
 															value: pt.text,
 															onChange: (e) => updateActiveTab((tab) => ({
@@ -55964,41 +56368,42 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																} : p)
 															})),
 															onBlur: () => persistWorkspaceAndDb(workspace, { immediateCloud: true }),
-															className: "flex-1 bg-transparent border-b border-transparent focus:border-steam-pos text-steam-text focus:text-white focus:outline-none py-0.5 text-xs sm:text-sm"
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-															className: "flex items-center gap-1.5 shrink-0",
-															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-																value: pt.weight,
-																onChange: (e) => updateActiveTab((tab) => ({
-																	...tab,
-																	positives: tab.positives.map((p) => p.id === pt.id ? {
-																		...p,
-																		weight: Number(e.target.value)
-																	} : p)
-																}), { immediateCloud: true }),
-																className: "bg-steam-posBg/40 border border-steam-pos/40 rounded px-2 py-0.5 text-[11px] font-bold text-steam-pos focus:outline-none cursor-pointer",
-																children: [
-																	1,
-																	2,
-																	3,
-																	4,
-																	5
-																].map((w) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
-																	value: w,
-																	children: [w, "/5"]
-																}, w))
-															}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-																type: "button",
-																onClick: () => updateActiveTab((tab) => ({
-																	...tab,
-																	positives: tab.positives.filter((p) => p.id !== pt.id)
-																}), { immediateCloud: true }),
-																className: "text-steam-muted hover:text-steam-neg p-1 transition cursor-pointer",
-																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-3.5 h-3.5" })
-															})]
-														})
-													]
+															className: "flex-1 min-w-0 bg-transparent border-b border-transparent focus:border-steam-pos text-steam-text focus:text-white focus:outline-none py-1 text-xs sm:text-sm"
+														})]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "flex items-center justify-end gap-1.5 shrink-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+															"aria-label": "Cambiar peso positivo",
+															value: pt.weight,
+															onChange: (e) => updateActiveTab((tab) => ({
+																...tab,
+																positives: tab.positives.map((p) => p.id === pt.id ? {
+																	...p,
+																	weight: Number(e.target.value)
+																} : p)
+															}), { immediateCloud: true }),
+															className: "min-h-[38px] bg-steam-posBg/40 border border-steam-pos/40 rounded px-2.5 py-1 text-xs font-bold text-steam-pos focus:outline-none cursor-pointer",
+															children: [
+																1,
+																2,
+																3,
+																4,
+																5
+															].map((w) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+																value: w,
+																children: [w, "/5"]
+															}, w))
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+															type: "button",
+															"aria-label": "Eliminar punto positivo",
+															onClick: () => updateActiveTab((tab) => ({
+																...tab,
+																positives: tab.positives.filter((p) => p.id !== pt.id)
+															}), { immediateCloud: true }),
+															className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded text-steam-muted hover:text-steam-neg transition cursor-pointer",
+															children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
+														})]
+													})]
 												}, pt.id))
 											})
 										]
@@ -56032,14 +56437,14 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 													value: inputNegText,
 													onChange: (e) => setInputNegText(e.target.value),
 													placeholder: "Ej. Crashea tanto tiempo en esta misión y afecta tiempo de juego...",
-													className: "flex-1 bg-[#101822] border border-steam-cardLight focus:border-steam-neg rounded px-3 py-2 text-sm text-white placeholder-steam-muted/50 focus:outline-none"
+													className: "flex-1 min-w-0 min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-neg rounded px-3 py-2 text-sm text-white placeholder-steam-muted/50 focus:outline-none"
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 													className: "flex gap-2",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
 														"aria-label": "Gravedad negativa",
 														value: inputNegWeight,
 														onChange: (e) => setInputNegWeight(Number(e.target.value)),
-														className: "bg-[#101822] border border-steam-cardLight focus:border-steam-neg rounded px-2.5 py-2 text-xs font-semibold text-steam-neg focus:outline-none cursor-pointer",
+														className: "flex-1 sm:flex-none min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-neg rounded px-2.5 py-2 text-xs font-semibold text-steam-neg focus:outline-none cursor-pointer",
 														children: [
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 																value: 1,
@@ -56064,7 +56469,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 														]
 													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 														type: "submit",
-														className: "bg-steam-negBg hover:bg-steam-neg text-white px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1 shrink-0 transition shadow cursor-pointer",
+														className: "bg-steam-negBg hover:bg-steam-neg text-white min-h-[42px] px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1 shrink-0 transition shadow cursor-pointer",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), " Agregar"]
 													})]
 												})]
@@ -56075,13 +56480,13 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 													className: "text-xs text-steam-muted/70 italic py-2 px-3 bg-[#101822]/50 rounded border border-white/5",
 													children: "Sin puntos negativos registrados."
 												}) : activeTab.negatives.map((pt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-													className: "flex items-center justify-between gap-2 bg-[#101822] border border-steam-neg/25 rounded px-3 py-1.5",
-													children: [
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#101822] border border-steam-neg/25 rounded px-3 py-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "flex items-center gap-2 flex-1 min-w-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 															className: "text-steam-neg font-bold shrink-0",
 															children: "-"
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 															type: "text",
 															value: pt.text,
 															onChange: (e) => updateActiveTab((tab) => ({
@@ -56092,41 +56497,42 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																} : p)
 															})),
 															onBlur: () => persistWorkspaceAndDb(workspace, { immediateCloud: true }),
-															className: "flex-1 bg-transparent border-b border-transparent focus:border-steam-neg text-steam-text focus:text-white focus:outline-none py-0.5 text-xs sm:text-sm"
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-															className: "flex items-center gap-1.5 shrink-0",
-															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-																value: pt.weight,
-																onChange: (e) => updateActiveTab((tab) => ({
-																	...tab,
-																	negatives: tab.negatives.map((p) => p.id === pt.id ? {
-																		...p,
-																		weight: Number(e.target.value)
-																	} : p)
-																}), { immediateCloud: true }),
-																className: "bg-steam-negBg/40 border border-steam-neg/40 rounded px-2 py-0.5 text-[11px] font-bold text-steam-neg focus:outline-none cursor-pointer",
-																children: [
-																	1,
-																	2,
-																	3,
-																	4,
-																	5
-																].map((w) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
-																	value: w,
-																	children: [w, "/5"]
-																}, w))
-															}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-																type: "button",
-																onClick: () => updateActiveTab((tab) => ({
-																	...tab,
-																	negatives: tab.negatives.filter((p) => p.id !== pt.id)
-																}), { immediateCloud: true }),
-																className: "text-steam-muted hover:text-steam-neg p-1 transition cursor-pointer",
-																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-3.5 h-3.5" })
-															})]
-														})
-													]
+															className: "flex-1 min-w-0 bg-transparent border-b border-transparent focus:border-steam-neg text-steam-text focus:text-white focus:outline-none py-1 text-xs sm:text-sm"
+														})]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "flex items-center justify-end gap-1.5 shrink-0",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+															"aria-label": "Cambiar gravedad negativa",
+															value: pt.weight,
+															onChange: (e) => updateActiveTab((tab) => ({
+																...tab,
+																negatives: tab.negatives.map((p) => p.id === pt.id ? {
+																	...p,
+																	weight: Number(e.target.value)
+																} : p)
+															}), { immediateCloud: true }),
+															className: "min-h-[38px] bg-steam-negBg/40 border border-steam-neg/40 rounded px-2.5 py-1 text-xs font-bold text-steam-neg focus:outline-none cursor-pointer",
+															children: [
+																1,
+																2,
+																3,
+																4,
+																5
+															].map((w) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+																value: w,
+																children: [w, "/5"]
+															}, w))
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+															type: "button",
+															"aria-label": "Eliminar punto negativo",
+															onClick: () => updateActiveTab((tab) => ({
+																...tab,
+																negatives: tab.negatives.filter((p) => p.id !== pt.id)
+															}), { immediateCloud: true }),
+															className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded text-steam-muted hover:text-steam-neg transition cursor-pointer",
+															children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X$1, { className: "w-4 h-4" })
+														})]
+													})]
 												}, pt.id))
 											})
 										]
@@ -56150,19 +56556,19 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 														type: "button",
 														onClick: () => handleApplySectionPreset(activeTab.category),
-														className: "px-2.5 py-1.5 rounded bg-steam-blue/15 hover:bg-steam-blue/30 text-[11px] font-bold text-steam-blue border border-steam-blue/35 transition flex items-center gap-1 cursor-pointer",
+														className: "min-h-[38px] px-2.5 py-1.5 rounded bg-steam-blue/15 hover:bg-steam-blue/30 text-[11px] font-bold text-steam-blue border border-steam-blue/35 transition flex items-center gap-1 cursor-pointer",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: activeCategoryMeta.emoji }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Plantilla ", activeCategoryMeta.shortLabel] })]
 													}),
 													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 														type: "button",
 														onClick: () => handleApplySectionPreset("game"),
-														className: "px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-[11px] font-semibold text-steam-text border border-white/10 transition flex items-center gap-1 cursor-pointer",
+														className: "min-h-[38px] px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-[11px] font-semibold text-steam-text border border-white/10 transition flex items-center gap-1 cursor-pointer",
 														children: "🎮 Juego"
 													}),
 													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 														type: "button",
 														onClick: () => handleApplySectionPreset("media"),
-														className: "px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-[11px] font-semibold text-steam-text border border-white/10 transition flex items-center gap-1 cursor-pointer",
+														className: "min-h-[38px] px-2.5 py-1.5 rounded bg-[#101822] hover:bg-steam-cardLight text-[11px] font-semibold text-steam-text border border-white/10 transition flex items-center gap-1 cursor-pointer",
 														children: "🎬 Cine/Series"
 													})
 												]
@@ -56181,7 +56587,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 														"aria-label": "Ícono del apartado",
 														value: newSectionIcon,
 														onChange: (e) => setNewSectionIcon(e.target.value),
-														className: "bg-steam-card border border-steam-cardLight rounded px-2.5 py-2 text-sm text-white focus:outline-none cursor-pointer sm:w-20",
+														className: "min-h-[42px] bg-steam-card border border-steam-cardLight rounded px-2.5 py-2 text-sm text-white focus:outline-none cursor-pointer sm:w-20",
 														children: [
 															"🎮",
 															"📖",
@@ -56206,11 +56612,11 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 														value: newSectionTitle,
 														onChange: (e) => setNewSectionTitle(e.target.value),
 														placeholder: "Nombre del apartado (Ej. Multijugador, Banda Sonora, Doblaje, Rejugabilidad...)",
-														className: "flex-1 bg-steam-card border border-steam-cardLight focus:border-steam-blue rounded px-3 py-2 text-xs sm:text-sm text-white placeholder-steam-muted/50 focus:outline-none"
+														className: "flex-1 min-w-0 min-h-[42px] bg-steam-card border border-steam-cardLight focus:border-steam-blue rounded px-3 py-2 text-xs sm:text-sm text-white placeholder-steam-muted/50 focus:outline-none"
 													}),
 													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 														type: "submit",
-														className: "btn-steam-blue px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer",
+														className: "btn-steam-blue min-h-[42px] px-4 py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), " Agregar"]
 													})
 												]
@@ -56226,9 +56632,9 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 													className: "flex flex-wrap items-center justify-between gap-2 mb-2",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-														className: "flex items-center gap-2 flex-1 min-w-[170px]",
+														className: "flex items-center gap-2 flex-1 min-w-[160px]",
 														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-															className: "text-base select-none",
+															className: "text-base select-none shrink-0",
 															children: sec.icon
 														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 															type: "text",
@@ -56241,10 +56647,10 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																} : s)
 															})),
 															onBlur: () => persistWorkspaceAndDb(workspace, { immediateCloud: true }),
-															className: "bg-transparent border-b border-transparent focus:border-steam-blue text-xs sm:text-sm font-bold text-white focus:outline-none px-1 py-0.5 w-full"
+															className: "bg-transparent border-b border-transparent focus:border-steam-blue text-xs sm:text-sm font-bold text-white focus:outline-none px-1 py-0.5 w-full min-w-0"
 														})]
 													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-														className: "flex items-center gap-1.5",
+														className: "flex items-center gap-1.5 shrink-0",
 														children: [
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 																"aria-label": "Nota opcional del apartado",
@@ -56256,7 +56662,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																		rating: e.target.value
 																	} : s)
 																}), { immediateCloud: true }),
-																className: "bg-steam-card border border-steam-cardLight rounded px-2 py-1 text-[11px] font-semibold text-steam-blue focus:outline-none cursor-pointer",
+																className: "min-h-[38px] bg-steam-card border border-steam-cardLight rounded px-2 py-1 text-xs font-semibold text-steam-blue focus:outline-none cursor-pointer",
 																children: [
 																	"",
 																	"5",
@@ -56274,16 +56680,18 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																disabled: index === 0,
 																onClick: () => handleMoveSection(sec.id, -1),
 																title: "Subir",
-																className: "p-1 rounded bg-steam-card hover:bg-steam-cardLight text-steam-muted hover:text-white disabled:opacity-30 cursor-pointer",
-																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "w-3.5 h-3.5" })
+																"aria-label": "Subir apartado",
+																className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded bg-steam-card hover:bg-steam-cardLight text-steam-muted hover:text-white disabled:opacity-30 cursor-pointer",
+																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "w-4 h-4" })
 															}),
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 																type: "button",
 																disabled: index === activeTab.sections.length - 1,
 																onClick: () => handleMoveSection(sec.id, 1),
 																title: "Bajar",
-																className: "p-1 rounded bg-steam-card hover:bg-steam-cardLight text-steam-muted hover:text-white disabled:opacity-30 cursor-pointer",
-																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "w-3.5 h-3.5" })
+																"aria-label": "Bajar apartado",
+																className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded bg-steam-card hover:bg-steam-cardLight text-steam-muted hover:text-white disabled:opacity-30 cursor-pointer",
+																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "w-4 h-4" })
 															}),
 															/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 																type: "button",
@@ -56292,8 +56700,9 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 																	sections: tab.sections.filter((s) => s.id !== sec.id)
 																}), { immediateCloud: true }),
 																title: "Eliminar apartado",
-																className: "p-1 rounded bg-steam-card hover:bg-steam-negBg text-steam-muted hover:text-white cursor-pointer",
-																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" })
+																"aria-label": "Eliminar apartado",
+																className: "min-h-[38px] min-w-[38px] flex items-center justify-center rounded bg-steam-card hover:bg-steam-negBg text-steam-muted hover:text-white cursor-pointer",
+																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" })
 															})
 														]
 													})]
@@ -56422,13 +56831,13 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 								"data-tour": "tour-generator",
-								className: "bg-steam-card/95 border border-white/10 rounded-lg p-5 shadow-xl",
+								className: "bg-steam-card/95 border border-white/10 rounded-lg p-4 sm:p-5 shadow-xl",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center justify-between mb-3",
+										className: "flex flex-wrap items-center justify-between gap-2 mb-3",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
 											className: "text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cpu, { className: "w-4 h-4 text-steam-blue" }), "5. Generador de Opinión (3 Modos)"]
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cpu, { className: "w-4 h-4 text-steam-blue shrink-0" }), "5. Generador de Opinión (3 Modos)"]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: `text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${activeTab.isCompleted ? "bg-steam-posBg/40 text-steam-pos border-steam-pos/30" : "bg-steam-warn/20 text-steam-warn border-steam-warn/30"}`,
 											children: activeTab.isCompleted ? "RESEÑA FINAL COMPLETADA" : "IMPRESIONES HASTA EL MOMENTO"
@@ -56458,8 +56867,11 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 												...tab,
 												generationMode: key
 											}), { immediateCloud: true }),
-											className: `py-2 px-2 rounded text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer ${activeTab.generationMode === key ? "bg-steam-cardLight text-white shadow" : "text-steam-muted hover:text-white"}`,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `w-3.5 h-3.5 ${key === "ai" ? "text-steam-blue" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: label })]
+											className: `min-h-[46px] py-2 px-1.5 sm:px-2 rounded text-[11px] font-bold flex flex-col items-center justify-center gap-0.5 transition cursor-pointer ${activeTab.generationMode === key ? "bg-steam-cardLight text-white shadow" : "text-steam-muted hover:text-white"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: `w-3.5 h-3.5 shrink-0 ${key === "ai" ? "text-steam-blue" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-center leading-tight",
+												children: label
+											})]
 										}, key))
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -56487,8 +56899,8 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 										type: "button",
 										disabled: aiLoading,
 										onClick: handleGenerateOpinion,
-										className: "w-full btn-steam-blue py-3 px-4 rounded font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg mb-4 cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WandSparkles, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: activeTab.generationMode === "manual" ? "Compilar Análisis Manual" : activeTab.generationMode === "hybrid" ? "Compilar Manual + Veredicto IA" : "Generar Opinión con IA" })]
+										className: "w-full min-h-[44px] btn-steam-blue py-3 px-4 rounded font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg mb-4 cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WandSparkles, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: activeTab.generationMode === "manual" ? "Compilar Análisis Manual" : activeTab.generationMode === "hybrid" ? "Compilar Manual + Veredicto IA" : "Generar Opinión con IA" })]
 									}),
 									aiLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "py-6 flex flex-col items-center justify-center text-center space-y-2.5 bg-[#101822]/60 rounded border border-steam-blue/20 mb-3",
@@ -56506,7 +56918,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 												className: "text-[11px] text-steam-muted",
 												children: "Resultado final (editable):"
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "text-[10px] text-steam-muted",
+												className: "text-[10px] text-steam-muted tabular-nums",
 												children: [
 													verdictWordCount,
 													" ",
@@ -56531,13 +56943,13 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
 											onClick: () => handleCopyFormatted("clean"),
-											className: "py-2.5 px-3 rounded bg-[#101822] hover:bg-steam-cardLight text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10 transition cursor-pointer",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5 text-steam-pos" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Texto Limpio" })]
+											className: "min-h-[44px] py-2.5 px-3 rounded bg-[#101822] hover:bg-steam-cardLight text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10 transition cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5 text-steam-pos shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Texto Limpio" })]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
 											onClick: () => handleCopyFormatted("bbcode"),
-											className: "py-2.5 px-3 rounded bg-[#101822] hover:bg-steam-cardLight text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10 transition cursor-pointer",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "w-3.5 h-3.5 text-steam-blue" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "BBCode Steam" })]
+											className: "min-h-[44px] py-2.5 px-3 rounded bg-[#101822] hover:bg-steam-cardLight text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10 transition cursor-pointer",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CodeXml, { className: "w-3.5 h-3.5 text-steam-blue shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "BBCode Steam" })]
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -56546,21 +56958,21 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 												type: "button",
 												onClick: handleSaveAndContinueLater,
-												className: "w-full py-3 px-4 rounded bg-steam-warn/20 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-warn/45 transition shadow-lg cursor-pointer",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Guardar y continuar después" })]
+												className: "w-full min-h-[44px] py-3 px-4 rounded bg-steam-warn/20 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-warn/45 transition shadow-lg cursor-pointer",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Guardar y continuar después" })]
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 												type: "button",
 												onClick: handleFinalizeReview,
-												className: "w-full btn-steam-green py-3 px-4 rounded text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Finalizar Reseña (Enviar a Historial)" })]
+												className: "w-full min-h-[44px] btn-steam-green py-3 px-4 rounded text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Finalizar Reseña (Enviar a Historial)" })]
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 												type: "button",
 												disabled: publishingCommunity,
 												onClick: () => handlePublishReviewToCommunity(activeTab),
-												className: "w-full py-2.5 px-4 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-blue/40 transition cursor-pointer",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: publishingCommunity ? "Publicando en Comunidad..." : "Publicar en Servidor Comunitario" })]
+												className: "w-full min-h-[44px] py-2.5 px-4 rounded bg-steam-blue/15 hover:bg-steam-blue text-steam-blue hover:text-steam-topbar text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-blue/40 transition cursor-pointer",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: publishingCommunity ? "Publicando en Comunidad..." : "Publicar en Servidor Comunitario" })]
 											})
 										]
 									})
@@ -56569,7 +56981,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "bg-steam-card/95 border border-steam-warn/35 rounded-xl p-5 sm:p-6 shadow-2xl",
+						className: "bg-steam-card/95 border border-steam-warn/35 rounded-xl p-4 sm:p-6 shadow-2xl",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -56577,44 +56989,47 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "w-10 h-10 rounded-lg bg-steam-warn/20 border border-steam-warn/40 flex items-center justify-center shrink-0",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-5 h-5 text-steam-warn" })
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-									className: "text-sm sm:text-base font-extrabold uppercase tracking-wider text-white",
-									children: "Respaldo Externo y Migración de PC (Guardar Externamente)"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-steam-muted mt-0.5",
-									children: "Exporta todo tu historial, obras en progreso y pestañas activas en un archivo externo para cambiar de computadora sin perder ningún análisis."
-								})] })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "text-sm sm:text-base font-extrabold uppercase tracking-wider text-white",
+										children: "Respaldo Externo y Migración de PC"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-steam-muted mt-0.5",
+										children: "Exporta todo tu historial, obras en progreso y pestañas activas en un archivo externo para cambiar de equipo sin perder nada."
+									})]
+								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center gap-2 sm:gap-3 shrink-0",
+								className: "grid grid-cols-3 sm:flex items-center gap-2 sm:gap-3 shrink-0 tabular-nums",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "bg-[#101822] border border-white/10 rounded-lg px-3 py-2 text-center min-w-[92px]",
+										className: "bg-[#101822] border border-white/10 rounded-lg px-2.5 sm:px-3 py-2 text-center sm:min-w-[92px]",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 											className: "text-base font-black text-white",
 											children: reviewsDb.length
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "text-[10px] uppercase text-steam-muted font-semibold",
-											children: "Total Guardadas"
+											className: "text-[10px] uppercase text-steam-muted font-semibold truncate",
+											children: "Guardadas"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "bg-[#101822] border border-white/10 rounded-lg px-3 py-2 text-center min-w-[92px]",
+										className: "bg-[#101822] border border-white/10 rounded-lg px-2.5 sm:px-3 py-2 text-center sm:min-w-[92px]",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 											className: "text-base font-black text-steam-blue",
 											children: workspace.tabs.length
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "text-[10px] uppercase text-steam-muted font-semibold",
-											children: "Pestañas Activas"
+											className: "text-[10px] uppercase text-steam-muted font-semibold truncate",
+											children: "Pestañas"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "bg-[#101822] border border-white/10 rounded-lg px-3 py-2 text-center min-w-[125px]",
+										className: "bg-[#101822] border border-white/10 rounded-lg px-2.5 sm:px-3 py-2 text-center sm:min-w-[125px]",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "text-xs font-bold text-steam-warn",
+											className: "text-xs font-bold text-steam-warn truncate",
 											children: lastBackupLabel
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "text-[10px] uppercase text-steam-muted font-semibold mt-0.5",
-											children: "Último Respaldo"
+											className: "text-[10px] uppercase text-steam-muted font-semibold mt-0.5 truncate",
+											children: "Backup"
 										})]
 									})
 								]
@@ -56625,20 +57040,20 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: handleDownloadBackupJson,
-									className: "btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Descargar Respaldo Completo (.json)" })]
+									className: "btn-steam-green min-h-[44px] py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Descargar Respaldo Completo (.json)" })]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => handleTriggerJsonImport(false),
-									className: "btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restaurar / Importar Respaldo (.json)" })]
+									className: "btn-steam-blue min-h-[44px] py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restaurar / Importar Respaldo (.json)" })]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: handleExportTxt,
-									className: "py-3 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-4 h-4 text-steam-blue" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Exportar Todo en Texto Legible (.txt)" })]
+									className: "min-h-[44px] py-3 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-4 h-4 text-steam-blue shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Exportar Todo en Texto Legible (.txt)" })]
 								})
 							]
 						})]

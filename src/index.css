@@ -17,11 +17,17 @@
   --color-steam-warn: #f0ad4e;
 }
 
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background-color: #1b2838;
   color: #c7d5e0;
   background-image: radial-gradient(circle at 50% 0%, #2a475e 0%, #1b2838 58%);
-  min-height: 100vh;
+  min-height: 100dvh;
   font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 

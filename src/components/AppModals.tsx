@@ -11,6 +11,7 @@ import {
   FileText,
   FolderOpen,
   FolderSync,
+  GitBranch,
   GitMerge,
   Globe,
   HardDriveDownload,
@@ -23,6 +24,7 @@ import {
   RefreshCw,
   Smartphone,
   Sparkles,
+  Terminal,
   Trash2,
   Trophy,
   Upload,
@@ -76,8 +78,8 @@ export const StartupModal: React.FC<StartupModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-steam-topbar border border-steam-blue/40 rounded-2xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl space-y-5 animate-modal my-auto">
+    <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+      <div className="bg-steam-topbar border border-steam-blue/40 rounded-2xl max-w-2xl w-full p-4 sm:p-7 shadow-2xl space-y-4 sm:space-y-5 animate-modal my-auto max-h-[92dvh] overflow-y-auto">
         {/* Encabezado */}
         <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div className="flex items-center gap-3.5">
@@ -156,7 +158,7 @@ export const StartupModal: React.FC<StartupModalProps> = ({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="px-3 py-1.5 rounded-lg bg-steam-card hover:bg-steam-negBg text-steam-muted hover:text-white text-xs font-bold border border-white/10 transition flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-3 py-2 rounded-lg bg-steam-card hover:bg-steam-negBg text-steam-muted hover:text-white text-xs font-bold border border-white/10 transition flex items-center gap-1.5 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Cambiar a Invitado</span>
@@ -340,7 +342,7 @@ export const StartupModal: React.FC<StartupModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenSavedWork(item.id)}
-                      className="btn-steam-blue px-3 py-1.5 rounded text-xs font-bold shrink-0 shadow cursor-pointer"
+                      className="btn-steam-blue min-h-[40px] px-3.5 py-2 rounded text-xs font-bold shrink-0 shadow cursor-pointer"
                     >
                       Continuar
                     </button>
@@ -359,7 +361,7 @@ export const StartupModal: React.FC<StartupModalProps> = ({
           <button
             type="button"
             onClick={onTriggerImport}
-            className="px-3.5 py-2 rounded-lg bg-steam-warn/15 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-bold border border-steam-warn/40 transition flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[42px] px-3.5 py-2 rounded-lg bg-steam-warn/15 hover:bg-steam-warn text-steam-warn hover:text-steam-topbar text-xs font-bold border border-steam-warn/40 transition flex items-center gap-1.5 cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Importar Respaldo Externo (.json)</span>
@@ -393,13 +395,13 @@ export const NewReviewGuardModal: React.FC<GuardModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-steam-topbar border border-steam-warn/50 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-modal">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-steam-topbar border border-steam-warn/50 rounded-xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-modal max-h-[92dvh] overflow-y-auto">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-steam-warn/20 border border-steam-warn flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5 text-steam-warn" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h3 className="text-base font-black text-white">{heading}</h3>
             <p className="text-xs text-steam-muted mt-1 leading-relaxed">
               Tienes avances escritos en{' '}
@@ -413,25 +415,25 @@ export const NewReviewGuardModal: React.FC<GuardModalProps> = ({
           <button
             type="button"
             onClick={onSaveAndContinue}
-            className="w-full btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+            className="w-full min-h-[44px] btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
           >
-            <BookmarkCheck className="w-4 h-4" />
-            <span>1. Guardar hasta donde agregué y continuar después</span>
+            <BookmarkCheck className="w-4 h-4 shrink-0" />
+            <span>1. Guardar hasta donde agregué</span>
           </button>
 
           <button
             type="button"
             onClick={onDiscardAndPurge}
-            className="w-full py-3 px-4 rounded-lg bg-steam-negBg hover:bg-steam-neg text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-neg transition shadow cursor-pointer"
+            className="w-full min-h-[44px] py-3 px-4 rounded-lg bg-steam-negBg hover:bg-steam-neg text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 border border-steam-neg transition shadow cursor-pointer"
           >
-            <Trash2 className="w-4 h-4" />
-            <span>2. Cerrar sin guardar (Borrar datos)</span>
+            <Trash2 className="w-4 h-4 shrink-0" />
+            <span>2. Cerrar sin guardar (Borrar)</span>
           </button>
 
           <button
             type="button"
             onClick={onCancel}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-steam-text text-xs font-bold border border-white/10 transition cursor-pointer"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-steam-text text-xs font-bold border border-white/10 transition cursor-pointer"
           >
             3. Cancelar y seguir editando
           </button>
@@ -469,8 +471,8 @@ export const ArchiveConfirmationModal: React.FC<ArchiveModalProps> = ({
       : 'Sin puntaje aún';
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-steam-topbar border border-steam-blue/40 rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-modal">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-steam-topbar border border-steam-blue/40 rounded-xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-5 animate-modal max-h-[92dvh] overflow-y-auto">
         <div className="flex items-start gap-3.5 border-b border-white/10 pb-4">
           <div
             className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${
@@ -538,9 +540,9 @@ export const ArchiveConfirmationModal: React.FC<ArchiveModalProps> = ({
           <button
             type="button"
             onClick={() => onPublishRecord(record)}
-            className="w-full btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+            className="w-full min-h-[44px] btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
           >
-            <Globe className="w-4 h-4" />
+            <Globe className="w-4 h-4 shrink-0" />
             <span>Publicar en Servidor Comunitario (Sumar Puntaje)</span>
           </button>
 
@@ -548,17 +550,17 @@ export const ArchiveConfirmationModal: React.FC<ArchiveModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow cursor-pointer"
+              className="min-h-[44px] btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow cursor-pointer"
             >
-              <PlusCircle className="w-4 h-4" />
+              <PlusCircle className="w-4 h-4 shrink-0" />
               <span>Nueva Plantilla</span>
             </button>
             <button
               type="button"
               onClick={onViewInHistory}
-              className="py-3 px-4 rounded-lg bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer"
+              className="min-h-[44px] py-3 px-4 rounded-lg bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer"
             >
-              <Library className="w-4 h-4" />
+              <Library className="w-4 h-4 shrink-0" />
               <span>Ver en Mis Obras</span>
             </button>
           </div>
@@ -589,13 +591,13 @@ export const ImportChoiceModal: React.FC<ImportChoiceModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-steam-topbar border border-steam-blue/40 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-modal">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-steam-topbar border border-steam-blue/40 rounded-xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-modal max-h-[92dvh] overflow-y-auto">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-steam-blue/20 border border-steam-blue flex items-center justify-center shrink-0">
             <FolderSync className="w-5 h-5 text-steam-blue" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h3 className="text-base font-black text-white">
               Restaurar Respaldo Externo (.json)
             </h3>
@@ -611,25 +613,25 @@ export const ImportChoiceModal: React.FC<ImportChoiceModalProps> = ({
           <button
             type="button"
             onClick={() => onApply('merge')}
-            className="w-full btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+            className="w-full min-h-[44px] btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
           >
-            <GitMerge className="w-4 h-4" />
+            <GitMerge className="w-4 h-4 shrink-0" />
             <span>Combinar con historial actual (Sin duplicados)</span>
           </button>
 
           <button
             type="button"
             onClick={() => onApply('replace')}
-            className="w-full btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+            className="w-full min-h-[44px] btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
           >
-            <RefreshCw className="w-4 h-4" />
+            <RefreshCw className="w-4 h-4 shrink-0" />
             <span>Reemplazar historial completo</span>
           </button>
 
           <button
             type="button"
             onClick={onCancel}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-steam-text text-xs font-bold border border-white/10 transition cursor-pointer"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-steam-text text-xs font-bold border border-white/10 transition cursor-pointer"
           >
             Cancelar
           </button>
@@ -666,18 +668,18 @@ export const BackupHubModal: React.FC<BackupHubModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-steam-topbar border border-steam-warn/40 rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-modal">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-steam-warn/20 border border-steam-warn/40 flex items-center justify-center">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-steam-topbar border border-steam-warn/40 rounded-xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-modal max-h-[92dvh] overflow-y-auto">
+        <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-lg bg-steam-warn/20 border border-steam-warn/40 flex items-center justify-center shrink-0">
               <HardDriveDownload className="w-5 h-5 text-steam-warn" />
             </div>
-            <div>
-              <h3 className="font-extrabold text-white text-sm uppercase tracking-wider">
+            <div className="min-w-0">
+              <h3 className="font-extrabold text-white text-sm uppercase tracking-wider truncate">
                 Respaldo Externo y Migración
               </h3>
-              <p className="text-[11px] text-steam-muted">
+              <p className="text-[11px] text-steam-muted truncate">
                 Guarda o traslada tus reseñas entre equipos
               </p>
             </div>
@@ -685,13 +687,14 @@ export const BackupHubModal: React.FC<BackupHubModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-steam-muted hover:text-white p-1 rounded cursor-pointer"
+            aria-label="Cerrar respaldo"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-steam-muted hover:text-white rounded-lg cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 text-center">
+        <div className="grid grid-cols-3 gap-2 text-center tabular-nums">
           <div className="bg-[#101822] border border-white/10 rounded-lg p-3">
             <div className="text-lg font-black text-white">{totalSaved}</div>
             <div className="text-[10px] uppercase text-steam-muted">
@@ -707,7 +710,7 @@ export const BackupHubModal: React.FC<BackupHubModalProps> = ({
             </div>
           </div>
           <div className="bg-[#101822] border border-white/10 rounded-lg p-3">
-            <div className="text-xs font-bold text-steam-warn mt-1">
+            <div className="text-xs font-bold text-steam-warn mt-1 truncate">
               {lastBackupLabel || 'Nunca'}
             </div>
             <div className="text-[10px] uppercase text-steam-muted mt-1">
@@ -720,27 +723,27 @@ export const BackupHubModal: React.FC<BackupHubModalProps> = ({
           <button
             type="button"
             onClick={onDownloadJson}
-            className="w-full btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+            className="w-full min-h-[44px] btn-steam-green py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 shrink-0" />
             <span>Descargar Respaldo Completo (.json)</span>
           </button>
 
           <button
             type="button"
             onClick={onTriggerImport}
-            className="w-full btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+            className="w-full min-h-[44px] btn-steam-blue py-3 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
           >
-            <Upload className="w-4 h-4" />
+            <Upload className="w-4 h-4 shrink-0" />
             <span>Restaurar / Importar Respaldo (.json)</span>
           </button>
 
           <button
             type="button"
             onClick={onExportTxt}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer"
           >
-            <FileText className="w-4 h-4 text-steam-blue" />
+            <FileText className="w-4 h-4 text-steam-blue shrink-0" />
             <span>Exportar Todo en Texto Legible (.txt)</span>
           </button>
         </div>
@@ -777,19 +780,22 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
 }) => {
   const {isInstallable, isInstalled, install} = usePWAInstall();
   const [activePlatformTab, setActivePlatformTab] = React.useState<
-    'mobile' | 'windows'
-  >('mobile');
+    'github' | 'mobile' | 'windows'
+  >('github');
 
   if (!isOpen) return null;
 
   const capSyncAndroidCmd = 'npm run cap:android';
   const capSyncIosCmd = 'npm run cap:ios';
   const electronBuildCmd = 'npm install && npm run dist:win';
+  const normalizedTag =
+    appVersion.split('.').length === 2 ? `${appVersion}.0` : appVersion;
+  const releaseTagCmd = `git tag v${normalizedTag} && git push origin v${normalizedTag}`;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-steam-topbar border border-steam-cardLight rounded-xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-modal my-auto">
-        <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+      <div className="bg-steam-topbar border border-steam-cardLight rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl space-y-4 animate-modal my-auto max-h-[92dvh] overflow-y-auto">
+        <div className="flex items-start justify-between gap-2.5 border-b border-white/10 pb-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-lg bg-steam-blue/15 border border-steam-blue/35 flex items-center justify-center shrink-0">
               <MonitorSmartphone className="w-5 h-5 text-steam-blue" />
@@ -798,8 +804,8 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
               <h3 className="font-black text-white text-sm sm:text-base tracking-wide truncate">
                 Cisteks Studio Analysis v{appVersion}
               </h3>
-              <p className="text-xs text-steam-muted truncate">
-                Android (APK) · iOS · Windows (.EXE) · Sincronización Google
+              <p className="text-[11px] sm:text-xs text-steam-muted truncate">
+                APK · iOS · Windows .EXE (GitHub y Descarga Directa)
               </p>
             </div>
           </div>
@@ -815,62 +821,167 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
 
         {/* URL Pública Compartida */}
         <div className="bg-[#101822] border border-white/10 rounded-lg p-3 space-y-1.5 text-xs">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
             <span className="text-steam-muted font-medium">
-              Servidor oficial configurado en APK, iOS y .EXE
+              Servidor oficial en APK, iOS y .EXE
             </span>
-            <span className="text-steam-pos font-bold whitespace-nowrap">
+            <span className="text-steam-pos font-bold text-[11px]">
               com.cisteks.studioanalysis
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <code className="flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all">
+          <div className="flex items-center gap-2 min-w-0">
+            <code className="flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all">
               {sharedAppUrl}
             </code>
             <button
               type="button"
               onClick={() => onCopyCommand(sharedAppUrl)}
               title="Copiar URL oficial"
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer"
+              aria-label="Copiar URL oficial"
+              className="min-h-[42px] min-w-[42px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer"
             >
-              <Copy className="w-3.5 h-3.5" />
+              <Copy className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Selector de Plataforma */}
-        <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#101822] border border-white/10 rounded-lg">
+        {/* Selector de Canal: GitHub Automático vs Móvil aquí vs Windows aquí */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 bg-[#101822] border border-white/10 rounded-lg">
           <button
             type="button"
-            onClick={() => setActivePlatformTab('mobile')}
-            className={`min-h-[44px] px-3 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap ${
-              activePlatformTab === 'mobile'
+            onClick={() => setActivePlatformTab('github')}
+            className={`min-h-[44px] px-2.5 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+              activePlatformTab === 'github'
                 ? 'bg-steam-blue text-steam-topbar shadow'
                 : 'text-steam-muted hover:text-white'
             }`}
           >
-            <Smartphone className="w-4 h-4 shrink-0" />
-            <span>Android (APK) e iOS</span>
+            <GitBranch className="w-4 h-4 shrink-0" />
+            <span>Desde GitHub</span>
           </button>
           <button
             type="button"
-            onClick={() => setActivePlatformTab('windows')}
-            className={`min-h-[44px] px-3 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap ${
-              activePlatformTab === 'windows'
+            onClick={() => setActivePlatformTab('mobile')}
+            className={`min-h-[44px] px-2.5 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+              activePlatformTab === 'mobile'
                 ? 'bg-steam-pos text-steam-topbar shadow'
                 : 'text-steam-muted hover:text-white'
             }`}
           >
+            <Smartphone className="w-4 h-4 shrink-0" />
+            <span>Móvil (Aquí)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActivePlatformTab('windows')}
+            className={`min-h-[44px] px-2.5 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+              activePlatformTab === 'windows'
+                ? 'bg-steam-warn text-steam-topbar shadow'
+                : 'text-steam-muted hover:text-white'
+            }`}
+          >
             <Monitor className="w-4 h-4 shrink-0" />
-            <span>Windows (.EXE Electron)</span>
+            <span>.EXE (Aquí)</span>
           </button>
         </div>
 
-        {activePlatformTab === 'mobile' ? (
+        {activePlatformTab === 'github' ? (
+          <div className="space-y-3 text-xs">
+            <div className="bg-[#101822] border border-steam-blue/30 rounded-lg p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold text-white">
+                  Compilación Automática en la Nube (GitHub Actions)
+                </span>
+                <span className="text-[11px] font-semibold text-steam-pos">
+                  Sin instalar SDKs en tu PC
+                </span>
+              </div>
+              <p className="text-steam-muted leading-relaxed">
+                Este proyecto incluye un flujo automático que compila el{' '}
+                <strong className="text-white">.apk</strong> de Android, el{' '}
+                <strong className="text-white">.exe</strong> de Windows
+                (instalador y portable) y el proyecto{' '}
+                <strong className="text-white">iOS</strong> en servidores de
+                GitHub.
+              </p>
+
+              <ol className="space-y-2 text-steam-text leading-relaxed list-decimal list-inside">
+                <li>
+                  Sube tu proyecto a tu repositorio de{' '}
+                  <strong className="text-white">GitHub</strong> (rama{' '}
+                  <code className="text-steam-blue">main</code> o crea un tag{' '}
+                  <code className="text-steam-pos">v1.0.0</code>).
+                </li>
+                <li>
+                  Abre la pestaña <strong className="text-white">Actions</strong>{' '}
+                  y selecciona{' '}
+                  <strong className="text-steam-blue">
+                    Build & Release v1.0 (APK, EXE e iOS)
+                  </strong>{' '}
+                  (puedes pulsar <em>Run workflow</em> manualmente cuando quieras).
+                </li>
+                <li>
+                  Al terminar, baja los archivos desde{' '}
+                  <strong className="text-white">Artifacts</strong> (o en{' '}
+                  <strong className="text-steam-pos">Releases</strong> si subiste
+                  etiqueta):
+                </li>
+              </ol>
+
+              <div className="grid grid-cols-1 gap-2 pt-1">
+                <div className="bg-steam-topbar border border-white/10 rounded-lg p-2.5 space-y-0.5">
+                  <div className="font-bold text-steam-pos">
+                    Android (.APK listo para instalar)
+                  </div>
+                  <p className="text-[11px] text-steam-muted">
+                    Descarga <code className="text-white">cisteks-android-apk</code>, descomprime e instala <code className="text-steam-blue">Cisteks-Studio-Analysis-v1.0.apk</code> en tu teléfono.
+                  </p>
+                </div>
+                <div className="bg-steam-topbar border border-white/10 rounded-lg p-2.5 space-y-0.5">
+                  <div className="font-bold text-steam-warn">
+                    Windows (.EXE Instalador + Portable)
+                  </div>
+                  <p className="text-[11px] text-steam-muted">
+                    Descarga <code className="text-white">cisteks-windows-exe</code> y ejecuta el instalador o el `.exe` portable en Windows 10/11.
+                  </p>
+                </div>
+                <div className="bg-steam-topbar border border-white/10 rounded-lg p-2.5 space-y-0.5">
+                  <div className="font-bold text-steam-blue">
+                    iPhone / iPad (iOS)
+                  </div>
+                  <p className="text-[11px] text-steam-muted">
+                    Descarga <code className="text-white">cisteks-ios-build</code> (compilación sin firmar para Xcode/simulador) o instala hoy mismo sin Mac con <strong className="text-white">Safari → Compartir → Agregar a inicio</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-1 space-y-1.5">
+                <div className="text-[11px] text-steam-muted flex items-center gap-1.5">
+                  <Terminal className="w-3.5 h-3.5 text-steam-blue shrink-0" />
+                  <span>Comando para publicar Release automático con etiqueta:</span>
+                </div>
+                <div className="flex items-center gap-2 min-w-0">
+                  <code className="flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all">
+                    {releaseTagCmd}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => onCopyCommand(releaseTagCmd)}
+                    title="Copiar comando de Release"
+                    aria-label="Copiar comando de Release"
+                    className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : activePlatformTab === 'mobile' ? (
           <div className="space-y-3 text-xs">
             {/* Opción 1: Instalación inmediata PWA */}
             <div className="bg-[#101822] border border-steam-blue/25 rounded-lg p-3.5 space-y-2.5">
-              <div className="font-bold text-white flex items-center justify-between gap-2">
+              <div className="font-bold text-white flex flex-wrap items-center justify-between gap-2">
                 <span>1. Instalación rápida en tu celular (PWA)</span>
                 <span className="text-[11px] font-medium text-steam-pos">
                   Listo para usar hoy
@@ -911,12 +1022,12 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
             {/* Opción 2: Proyecto Nativo Capacitor APK e iOS */}
             <div className="bg-[#101822] border border-white/10 rounded-lg p-3.5 space-y-2.5">
               <div className="font-bold text-white">
-                2. Compilar APK (Android Studio) e iOS (Xcode)
+                2. Descargar Kit APK (Android Studio) e iOS (Xcode) desde aquí
               </div>
               <p className="text-steam-muted leading-relaxed">
                 Descarga el paquete Capacitor ya configurado con íconos v1.0,
-                pantalla offline y la URL oficial para compilar el `.apk` en
-                Android Studio o archivar en Xcode para iPhone/iPad.
+                pantalla offline y la URL oficial para abrir y compilar en
+                Android Studio o Xcode.
               </p>
 
               <button
@@ -929,28 +1040,30 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
               </button>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                <div className="flex items-center gap-1.5">
-                  <code className="flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <code className="flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate">
                     {capSyncAndroidCmd}
                   </code>
                   <button
                     type="button"
                     onClick={() => onCopyCommand(capSyncAndroidCmd)}
                     title="Copiar comando Android"
-                    className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0"
+                    aria-label="Copiar comando Android"
+                    className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0"
                   >
                     <Copy className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <code className="flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <code className="flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate">
                     {capSyncIosCmd}
                   </code>
                   <button
                     type="button"
                     onClick={() => onCopyCommand(capSyncIosCmd)}
                     title="Copiar comando iOS"
-                    className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0"
+                    aria-label="Copiar comando iOS"
+                    className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0"
                   >
                     <Copy className="w-3.5 h-3.5" />
                   </button>
@@ -962,8 +1075,8 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
           <div className="space-y-3 text-xs">
             {/* Proyecto Electron .EXE */}
             <div className="bg-[#101822] border border-steam-pos/30 rounded-lg p-3.5 space-y-2.5">
-              <div className="font-bold text-white flex items-center justify-between gap-2">
-                <span>1. Proyecto Electron Completo (.EXE NSIS + Portable)</span>
+              <div className="font-bold text-white flex flex-wrap items-center justify-between gap-2">
+                <span>1. Descargar Kit Electron .EXE desde aquí</span>
                 <span className="text-[11px] font-medium text-steam-pos">
                   Con ícono v1.0
                 </span>
@@ -972,8 +1085,8 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
                 Descarga el proyecto Electron listo para Windows: descomprime el
                 ZIP y haz doble clic en{' '}
                 <strong className="text-white">COMPILAR_EXE_WINDOWS.bat</strong>{' '}
-                (o ejecuta el comando inferior) para generar el instalador y el
-                `.exe` portable.
+                (con Node.js instalado) para generar el instalador y el `.exe`
+                portable.
               </p>
 
               <button
@@ -985,15 +1098,16 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
                 <span>Descargar Kit Electron .EXE (.zip)</span>
               </button>
 
-              <div className="flex items-center gap-2">
-                <code className="flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all">
+              <div className="flex items-center gap-2 min-w-0">
+                <code className="flex-1 min-w-0 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all">
                   {electronBuildCmd}
                 </code>
                 <button
                   type="button"
                   onClick={() => onCopyCommand(electronBuildCmd)}
                   title="Copiar comando Electron"
-                  className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer"
+                  aria-label="Copiar comando Electron"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                 </button>
@@ -1009,7 +1123,7 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
                 <button
                   type="button"
                   onClick={onDownloadWindowsLauncher}
-                  className="btn-steam-blue min-h-[44px] py-2.5 px-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer whitespace-nowrap"
+                  className="btn-steam-blue min-h-[44px] py-2.5 px-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer text-center"
                 >
                   <Monitor className="w-4 h-4 shrink-0" />
                   <span>App Directa (.cmd)</span>
@@ -1017,7 +1131,7 @@ export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
                 <button
                   type="button"
                   onClick={onDownloadStandaloneHtml}
-                  className="min-h-[44px] py-2.5 px-3 rounded-lg bg-steam-card hover:bg-steam-cardLight text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] py-2.5 px-3 rounded-lg bg-steam-card hover:bg-steam-cardLight text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer text-center"
                 >
                   <Download className="w-4 h-4 text-steam-pos shrink-0" />
                   <span>Resumen Offline (.html)</span>

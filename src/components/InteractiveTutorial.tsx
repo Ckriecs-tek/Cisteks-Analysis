@@ -183,20 +183,20 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({
               }
             : {
                 position: 'fixed',
-                bottom: 16,
-                left: 16,
-                right: 16,
+                bottom: 'max(12px, env(safe-area-inset-bottom))',
+                left: 12,
+                right: 12,
               }
         }
-        className="bg-steam-topbar border border-steam-blue/60 rounded-2xl p-5 shadow-2xl space-y-3.5 animate-modal"
+        className="bg-steam-topbar border border-steam-blue/60 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3 animate-modal max-h-[75dvh] overflow-y-auto"
       >
         <div className="flex items-start justify-between gap-2">
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-steam-blue/20 text-steam-blue border border-steam-blue/40">
-              <Sparkles className="w-3 h-3" />
+              <Sparkles className="w-3 h-3 shrink-0" />
               {currentStep.badge}
             </span>
-            <h3 className="text-base font-black text-white leading-snug">
+            <h3 className="text-sm sm:text-base font-black text-white leading-snug">
               {currentStep.title}
             </h3>
           </div>
@@ -204,7 +204,8 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({
             type="button"
             onClick={onComplete}
             title="Saltar tutorial"
-            className="text-steam-muted hover:text-white p-1 rounded cursor-pointer shrink-0"
+            aria-label="Cerrar tutorial"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-steam-muted hover:text-white rounded-lg cursor-pointer shrink-0 -mr-2 -mt-2"
           >
             <X className="w-4 h-4" />
           </button>
@@ -215,39 +216,39 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({
         </p>
 
         {/* Indicadores de progreso */}
-        <div className="flex items-center gap-1 pt-1">
+        <div className="flex items-center gap-1.5 pt-1 overflow-x-auto">
           {TUTORIAL_STEPS.map((s, idx) => (
             <button
               key={s.targetId}
               type="button"
               onClick={() => setStepIndex(idx)}
               aria-label={`Ir al paso ${idx + 1}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+              className={`h-2 rounded-full transition-all cursor-pointer shrink-0 ${
                 idx === stepIndex
-                  ? 'w-6 bg-steam-pos'
+                  ? 'w-7 bg-steam-pos'
                   : idx < stepIndex
-                    ? 'w-2.5 bg-steam-blue/60'
-                    : 'w-2 bg-white/15'
+                    ? 'w-3 bg-steam-blue/60'
+                    : 'w-2.5 bg-white/15'
               }`}
             />
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
           <button
             type="button"
             onClick={onComplete}
-            className="text-[11px] font-semibold text-steam-muted hover:text-white transition cursor-pointer"
+            className="min-h-[40px] px-2 text-[11px] font-semibold text-steam-muted hover:text-white transition cursor-pointer"
           >
             Omitir tutorial
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ml-auto">
             {stepIndex > 0 && (
               <button
                 type="button"
                 onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
-                className="px-3 py-1.5 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold border border-white/10 flex items-center gap-1 transition cursor-pointer"
+                className="min-h-[42px] px-3 py-2 rounded-lg bg-[#101822] hover:bg-steam-cardLight text-white text-xs font-bold border border-white/10 flex items-center gap-1 transition cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 Anterior
@@ -258,10 +259,10 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({
               <button
                 type="button"
                 onClick={onComplete}
-                className="btn-steam-green px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow cursor-pointer"
+                className="min-h-[42px] btn-steam-green px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                ¡Entendido, empezar!
+                ¡Entendido!
               </button>
             ) : (
               <button
@@ -271,7 +272,7 @@ export const InteractiveTutorial: React.FC<InteractiveTutorialProps> = ({
                     Math.min(TUTORIAL_STEPS.length - 1, i + 1),
                   )
                 }
-                className="btn-steam-blue px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center gap-1 shadow cursor-pointer"
+                className="min-h-[42px] btn-steam-blue px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center gap-1 shadow cursor-pointer"
               >
                 Siguiente
                 <ChevronRight className="w-3.5 h-3.5" />

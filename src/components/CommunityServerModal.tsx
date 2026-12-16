@@ -154,24 +154,24 @@ export const CommunityServerModal: React.FC<CommunityServerModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-steam-topbar border border-steam-blue/40 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl animate-modal overflow-hidden">
+    <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto">
+      <div className="bg-steam-topbar border border-steam-blue/40 rounded-2xl max-w-4xl w-full max-h-[92dvh] flex flex-col shadow-2xl animate-modal overflow-hidden">
         {/* Header del Servidor Comunitario */}
-        <div className="p-4 sm:p-5 border-b border-white/10 bg-[#12151a] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-steam-blue/20 border border-steam-blue/40 flex items-center justify-center shrink-0">
+        <div className="p-3.5 sm:p-5 border-b border-white/10 bg-[#12151a] flex items-start justify-between gap-2.5">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-steam-blue/20 border border-steam-blue/40 flex items-center justify-center shrink-0">
               <Globe className="w-5 h-5 text-steam-blue" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="text-sm sm:text-base font-black uppercase tracking-wider text-white">
-                  Servidor Comunitario — Perfiles y Puntaje General
+                  Servidor Comunitario
                 </h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-steam-posBg/40 text-steam-pos border border-steam-pos/30">
-                  {allAggregatedWorks.length} perfiles • {posts.length} reseñas
+                <span className="text-[11px] font-medium text-steam-pos tabular-nums">
+                  {allAggregatedWorks.length} perfiles · {posts.length} reseñas
                 </span>
               </div>
-              <p className="text-[11px] text-steam-muted">
+              <p className="text-[11px] text-steam-muted line-clamp-2">
                 Encuentra o crea perfiles desde internet y suma tu calificación al
                 consenso comunitario.
               </p>
@@ -181,14 +181,15 @@ export const CommunityServerModal: React.FC<CommunityServerModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-steam-cardLight text-steam-muted hover:text-white transition cursor-pointer"
+            aria-label="Cerrar Servidor Comunitario"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-steam-cardLight text-steam-muted hover:text-white transition cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Barra superior de Publicación y Filtros */}
-        <div className="p-4 border-b border-white/10 bg-steam-card/60 space-y-3">
+        <div className="p-3 sm:p-4 border-b border-white/10 bg-steam-card/60 space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[#101822] border border-steam-blue/25 rounded-xl p-3">
             <div className="min-w-0">
               <div className="text-xs font-bold text-white truncate">
@@ -208,7 +209,7 @@ export const CommunityServerModal: React.FC<CommunityServerModalProps> = ({
                 type="button"
                 disabled={publishing || !canPublishActiveTab}
                 onClick={onPublishActiveTab}
-                className="btn-steam-green px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer"
+                className="btn-steam-green min-h-[42px] px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>
@@ -219,7 +220,7 @@ export const CommunityServerModal: React.FC<CommunityServerModalProps> = ({
               <button
                 type="button"
                 onClick={onSignInGoogle}
-                className="btn-steam-blue px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer"
+                className="btn-steam-blue min-h-[42px] px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 shadow cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>Conectar con Google</span>
@@ -229,36 +230,36 @@ export const CommunityServerModal: React.FC<CommunityServerModalProps> = ({
 
           {/* Controles de vista + búsqueda local e internet */}
           <div className="flex flex-col gap-2.5">
-            <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center justify-between">
+            <div className="flex flex-col md:flex-row gap-2 items-stretch md:items-center justify-between">
               <div className="grid grid-cols-2 gap-1.5 bg-[#101822] p-1 rounded-lg border border-steam-cardLight shrink-0">
                 <button
                   type="button"
                   onClick={() => setViewMode('ranking')}
-                  className={`px-3 py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                  className={`min-h-[40px] px-3 py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                     viewMode === 'ranking'
                       ? 'bg-steam-cardLight text-white shadow'
                       : 'text-steam-muted hover:text-white'
                   }`}
                 >
-                  <Award className="w-3.5 h-3.5 text-steam-pos" />
+                  <Award className="w-3.5 h-3.5 text-steam-pos shrink-0" />
                   <span>Perfiles ({filteredAggregatedWorks.length})</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode('feed')}
-                  className={`px-3 py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                  className={`min-h-[40px] px-3 py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                     viewMode === 'feed'
                       ? 'bg-steam-cardLight text-white shadow'
                       : 'text-steam-muted hover:text-white'
                   }`}
                 >
-                  <Users className="w-3.5 h-3.5 text-steam-blue" />
+                  <Users className="w-3.5 h-3.5 text-steam-blue shrink-0" />
                   <span>Reseñas ({filteredPosts.length})</span>
                 </button>
               </div>
 
-              <div className="flex flex-1 gap-2">
-                <div className="relative flex-1">
+              <div className="flex flex-1 gap-2 min-w-0">
+                <div className="relative flex-1 min-w-0">
                   <Search className="w-3.5 h-3.5 text-steam-muted absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
@@ -275,7 +276,7 @@ export const CommunityServerModal: React.FC<CommunityServerModalProps> = ({
                       }
                     }}
                     placeholder="Buscar juego, cine, serie, libro, tienda, restaurante o web..."
-                    className="w-full bg-[#101822] border border-steam-cardLight focus:border-steam-blue rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-steam-muted/50 focus:outline-none"
+                    className="w-full min-h-[42px] bg-[#101822] border border-steam-cardLight focus:border-steam-blue rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-steam-muted/50 focus:outline-none"
                   />
                 </div>
                 <button
@@ -283,7 +284,7 @@ export const CommunityServerModal: React.FC<CommunityServerModalProps> = ({
                   disabled={internetLoading}
                   onClick={handleSearchInternet}
                   title="Buscar en internet para generar su perfil comunitario"
-                  className="btn-steam-blue px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shrink-0 shadow cursor-pointer"
+                  className="btn-steam-blue min-h-[42px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shrink-0 shadow cursor-pointer"
                 >
                   {internetLoading ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -291,15 +292,16 @@ export const CommunityServerModal: React.FC<CommunityServerModalProps> = ({
                     <Sparkles className="w-3.5 h-3.5" />
                   )}
                   <span className="hidden sm:inline">Buscar en Internet</span>
+                  <span className="sm:hidden">Web</span>
                 </button>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1">
+            <div className="flex items-center gap-1.5 overflow-x-auto tabs-scroll pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
               <button
                 type="button"
                 onClick={() => setCategoryFilter('ALL')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer whitespace-nowrap shrink-0 ${
                   categoryFilter === 'ALL'
                     ? 'bg-steam-cardLight text-white border-steam-blue/50'
                     : 'bg-[#101822] text-steam-muted border-white/10 hover:text-white'
@@ -312,7 +314,7 @@ export const CommunityServerModal: React.FC<CommunityServerModalProps> = ({
                   key={cat.key}
                   type="button"
                   onClick={() => setCategoryFilter(cat.key)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                  className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer whitespace-nowrap shrink-0 ${
                     categoryFilter === cat.key
                       ? 'bg-steam-cardLight text-white border-steam-blue/50'
                       : 'bg-[#101822] text-steam-muted border-white/10 hover:text-white'
@@ -735,7 +737,8 @@ const CommunityPostCard: React.FC<{
               type="button"
               onClick={onDelete}
               title="Eliminar mi publicación del servidor"
-              className="p-1.5 rounded bg-[#101822] hover:bg-steam-negBg text-steam-muted hover:text-white transition cursor-pointer"
+              aria-label="Eliminar publicación"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg bg-[#101822] hover:bg-steam-negBg text-steam-muted hover:text-white transition cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
             </button>
