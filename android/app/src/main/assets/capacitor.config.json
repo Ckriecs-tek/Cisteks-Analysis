@@ -1,0 +1,25 @@
+{
+	"appId": "com.cisteks.studioanalysis",
+	"appName": "Cisteks Studio Analysis",
+	"webDir": "dist",
+	"server": {
+		"url": "https://ais-pre-2usoybhwqg3fbmqkbm7gwc-952930149797.us-east1.run.app",
+		"cleartext": false,
+		"errorPath": "offline.html",
+		"allowNavigation": [
+			"accounts.google.com",
+			"*.google.com",
+			"*.googleapis.com",
+			"*.firebaseapp.com",
+			"*.run.app"
+		]
+	},
+	"android": {
+		"backgroundColor": "#1b2838",
+		"allowMixedContent": false
+	},
+	"ios": {
+		"backgroundColor": "#1b2838",
+		"contentInset": "automatic"
+	}
+}

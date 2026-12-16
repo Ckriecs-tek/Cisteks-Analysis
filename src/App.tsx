@@ -107,6 +107,7 @@ import {HistoryDrawer} from './components/HistoryDrawer';
 import {InteractiveTutorial} from './components/InteractiveTutorial';
 import {OfflineIndicator} from './components/OfflineIndicator';
 import {PWAInstallButton} from './components/PWAInstallButton';
+import {RELEASE_CONFIG} from './config/release';
 
 interface ToastItem {
   id: string;
@@ -572,6 +573,7 @@ function DashboardApp() {
 
   // Suscripción en tiempo real al Servidor Comunitario y Perfiles Compartidos (público para todos)
   useEffect(() => {
+    if (!authReady) return;
     const unsubCommunity = subscribeToCommunityPosts(
       (posts) => {
         setCommunityPosts(posts);
@@ -592,7 +594,7 @@ function DashboardApp() {
       unsubCommunity();
       unsubProfiles();
     };
-  }, []);
+  }, [authReady]);
 
   // Cerrar desplegable de Ficha Técnica al hacer clic fuera
   useEffect(() => {
@@ -1583,8 +1585,8 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
     const today = new Date().toISOString().split('T')[0];
     const filename = `Cisteks_Studio_Respaldo_${today}.json`;
     const backupPayload = {
-      app: 'Cisteks Studio Analysis',
-      version: '2.0',
+      app: RELEASE_CONFIG.appName,
+      version: RELEASE_CONFIG.version,
       exportedAt: new Date().toISOString(),
       reviewsDatabase: reviewsDb,
       activeWorkspace: workspace,
@@ -1767,68 +1769,95 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
     showToast('Archivo .txt con todas tus reseñas descargado.', 'success');
   };
 
-  const handleDownloadStandaloneHtml = async () => {
-    try {
-      const res = await fetch(
-        '/assets/aistudio/Ckriecs_Studio_Analysis_09e12352.html',
-      );
-      if (!res.ok) throw new Error('not found');
-      const html = await res.text();
-      const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'cisteks_studio_analysis.html';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('Descargado cisteks_studio_analysis.html', 'success');
-    } catch {
-      showToast('No se pudo descargar el HTML portátil.', 'error');
-    }
-  };
+  const handleDownloadStandaloneHtml = () => {
+    const itemsHtml = reviewsDb
+      .map((item) => {
+        const metrics = calculateMetricsForTab(item);
+        const safeTitle = (item.title || 'Sin título')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        const safeVerdict = (item.verdictText || 'Sin veredicto escrito aún.')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        return `<article style="background:#16202d;border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:16px;margin-bottom:12px;">
+          <div style="font-size:12px;color:#66c0f4;margin-bottom:4px;">${item.category} · ${item.platform || 'General'} · ${metrics.score10 !== null ? `${metrics.score10}/10` : 'Sin puntaje'}</div>
+          <h2 style="margin:0 0 8px;color:#fff;font-size:18px;">${safeTitle}</h2>
+          <p style="margin:0;color:#c7d5e0;font-size:14px;line-height:1.55;white-space:pre-wrap;">${safeVerdict}</p>
+        </article>`;
+      })
+      .join('\n');
 
-  const handleDownloadExeBat = () => {
-    const appUrl = window.location.origin;
-    const batContent = [
-      '@echo off',
-      'title Creador de .EXE - Cisteks Studio Analysis',
-      'echo ======================================================',
-      'echo   CISTEKS STUDIO ANALYSIS - GENERADOR DE .EXE WINDOWS',
-      'echo ======================================================',
-      'echo.',
-      'where node >nul 2>nul',
-      'if %errorlevel% neq 0 (',
-      '  echo [ERROR] Necesitas instalar Node.js primero: https://nodejs.org',
-      '  pause',
-      '  exit /b 1',
-      ')',
-      'echo Creando aplicacion de escritorio (.exe) con Nativefier...',
-      `npx --yes nativefier "${appUrl}" --name "Cisteks Studio Analysis" --single-instance`,
-      'echo.',
-      'echo Listo! Revisa la carpeta generada para abrir "Cisteks Studio Analysis.exe".',
-      'pause',
-    ].join('\r\n');
+    const html = `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${RELEASE_CONFIG.appName} v${RELEASE_CONFIG.version} — Respaldo Offline</title>
+  </head>
+  <body style="margin:0;padding:24px;background:#1b2838;color:#c7d5e0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;">
+    <main style="max-width:820px;margin:0 auto;">
+      <header style="margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:14px;">
+        <div style="color:#66c0f4;font-size:12px;font-weight:700;">${RELEASE_CONFIG.appName} · v${RELEASE_CONFIG.version}</div>
+        <h1 style="margin:6px 0;color:#fff;font-size:24px;">Respaldo Offline de Reseñas (${reviewsDb.length})</h1>
+        <a href="${RELEASE_CONFIG.sharedAppUrl}" style="color:#a4d007;font-size:13px;font-weight:700;">Abrir aplicación en línea</a>
+      </header>
+      ${itemsHtml || '<p style="color:#8f98a0;">Aún no tienes obras guardadas en el historial.</p>'}
+    </main>
+  </body>
+</html>`;
 
-    const blob = new Blob([batContent], {type: 'text/plain;charset=utf-8'});
+    const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'Crear_EXE_Cisteks_Studio.bat';
+    a.download = `Cisteks_Studio_Analysis_v${RELEASE_CONFIG.version}_Offline.html`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('Script Crear_EXE_Cisteks_Studio.bat descargado.', 'success');
+    showToast('Resumen HTML offline descargado.', 'success');
+  };
+
+  const triggerKitDownload = async (target: 'windows' | 'capacitor', label: string) => {
+    try {
+      const res = await fetch(`/api/download-kit/${target}`);
+      if (!res.ok) {
+        throw new Error('No se pudo generar el archivo');
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download =
+        target === 'windows'
+          ? `Cisteks-Studio-Analysis-Windows-EXE-v${RELEASE_CONFIG.version}.zip`
+          : `Cisteks-Studio-Analysis-Capacitor-APK-iOS-v${RELEASE_CONFIG.version}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`${label} descargado.`, 'success');
+    } catch {
+      showToast(`No se pudo descargar ${label}.`, 'error');
+    }
+  };
+
+  const handleDownloadCapacitorKit = () => {
+    void triggerKitDownload('capacitor', 'Kit Capacitor APK + iOS (.zip)');
+  };
+
+  const handleDownloadWindowsExeKit = () => {
+    void triggerKitDownload('windows', 'Kit Electron Windows .EXE (.zip)');
   };
 
   const handleDownloadWindowsLauncher = () => {
-    const appUrl = window.location.origin;
+    const appUrl = RELEASE_CONFIG.sharedAppUrl;
     const cmdContent = [
       '@echo off',
-      'title Cisteks Studio Analysis - App Windows',
-      'set "APP_URL=' + appUrl + '"',
+      `title ${RELEASE_CONFIG.appName} v${RELEASE_CONFIG.version} - App Windows`,
+      `set "APP_URL=${appUrl}"`,
       'where msedge >nul 2>nul && (start "" msedge --app="%APP_URL%" & exit /b 0)',
       'if exist "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe" (start "" "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe" --app="%APP_URL%" & exit /b 0)',
       'if exist "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" (start "" "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" --app="%APP_URL%" & exit /b 0)',
@@ -1840,7 +1869,7 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'Abrir_App_Cisteks_Studio.cmd';
+    a.download = 'Abrir_App_Cisteks_Studio_v1.0.cmd';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1899,8 +1928,8 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
                     STUDIO ANALYSIS
                   </span>
                 </span>
-                <span className="hidden lg:inline-block text-[10px] font-bold uppercase tracking-widest bg-steam-cardLight text-steam-blue px-2 py-0.5 rounded border border-steam-blue/30">
-                  Cisteks Studio
+                <span className="hidden lg:inline-block text-xs font-medium text-steam-muted whitespace-nowrap">
+                  v1.0
                 </span>
               </div>
               <div className="flex items-center gap-2 text-[11px] text-steam-muted">
@@ -3749,12 +3778,15 @@ Concluye claramente si la obra vale la pena o deja que desear según el peso rea
       <ExeMobileModal
         isOpen={showExeModal}
         onClose={() => setShowExeModal(false)}
+        sharedAppUrl={RELEASE_CONFIG.sharedAppUrl}
+        appVersion={RELEASE_CONFIG.version}
         onCopyCommand={(cmd) => {
           copyToClipboard(cmd);
-          showToast('Comando para crear .EXE copiado al portapapeles.', 'success');
+          showToast('Copiado al portapapeles.', 'success');
         }}
         onDownloadStandaloneHtml={handleDownloadStandaloneHtml}
-        onDownloadExeScript={handleDownloadExeBat}
+        onDownloadCapacitorKit={handleDownloadCapacitorKit}
+        onDownloadWindowsExeKit={handleDownloadWindowsExeKit}
         onDownloadWindowsLauncher={handleDownloadWindowsLauncher}
       />
 

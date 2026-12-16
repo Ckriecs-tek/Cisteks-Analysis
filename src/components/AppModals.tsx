@@ -108,13 +108,13 @@ export const StartupModal: React.FC<StartupModalProps> = ({
               </svg>
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-steam-blue/15 text-steam-blue border border-steam-blue/30">
-                Cisteks Studio
-              </span>
-              <h2 className="text-lg sm:text-xl font-black text-white mt-1">
-                Bienvenido a Cisteks Studio Analysis
+              <p className="text-[11px] font-bold uppercase tracking-wider text-steam-blue">
+                Cisteks Studio Analysis · Versión 1.0
+              </p>
+              <h2 className="text-lg sm:text-xl font-black text-white mt-0.5">
+                Bienvenido a tu mesa de análisis
               </h2>
-              <p className="text-xs text-steam-muted">
+              <p className="text-xs text-steam-muted mt-0.5">
                 Inicia sesión con Google para sincronizar tu historial en Web,
                 Android, iOS y Windows .EXE.
               </p>
@@ -755,158 +755,283 @@ export const BackupHubModal: React.FC<BackupHubModalProps> = ({
 interface ExeMobileModalProps {
   isOpen: boolean;
   onClose: () => void;
+  sharedAppUrl: string;
+  appVersion: string;
   onCopyCommand: (cmd: string) => void;
   onDownloadStandaloneHtml: () => void;
-  onDownloadExeScript: () => void;
+  onDownloadCapacitorKit: () => void;
+  onDownloadWindowsExeKit: () => void;
   onDownloadWindowsLauncher: () => void;
 }
 
 export const ExeMobileModal: React.FC<ExeMobileModalProps> = ({
   isOpen,
   onClose,
+  sharedAppUrl,
+  appVersion,
   onCopyCommand,
   onDownloadStandaloneHtml,
-  onDownloadExeScript,
+  onDownloadCapacitorKit,
+  onDownloadWindowsExeKit,
   onDownloadWindowsLauncher,
 }) => {
   const {isInstallable, isInstalled, install} = usePWAInstall();
+  const [activePlatformTab, setActivePlatformTab] = React.useState<
+    'mobile' | 'windows'
+  >('mobile');
 
   if (!isOpen) return null;
 
-  const appUrl =
-    typeof window !== 'undefined' ? window.location.origin : 'https://tu-app.run.app';
-  const nativefierCmd = `npx nativefier "${appUrl}" --name "Cisteks Studio Analysis" --single-instance`;
+  const capSyncAndroidCmd = 'npm run cap:android';
+  const capSyncIosCmd = 'npm run cap:ios';
+  const electronBuildCmd = 'npm install && npm run dist:win';
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-steam-topbar border border-steam-cardLight rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-modal my-auto">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded bg-steam-blue/20 flex items-center justify-center">
-              <MonitorSmartphone className="w-4 h-4 text-steam-blue" />
+      <div className="bg-steam-topbar border border-steam-cardLight rounded-xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-modal my-auto">
+        <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-lg bg-steam-blue/15 border border-steam-blue/35 flex items-center justify-center shrink-0">
+              <MonitorSmartphone className="w-5 h-5 text-steam-blue" />
             </div>
-            <div>
-              <h3 className="font-bold text-white text-sm uppercase tracking-wider">
-                Cisteks Studio Analysis — Android, iOS y .EXE
+            <div className="min-w-0">
+              <h3 className="font-black text-white text-sm sm:text-base tracking-wide truncate">
+                Cisteks Studio Analysis v{appVersion}
               </h3>
-              <p className="text-[11px] text-steam-muted">
-                App instalable (PWA) + Paquete .EXE + Sincronización Google
+              <p className="text-xs text-steam-muted truncate">
+                Android (APK) · iOS · Windows (.EXE) · Sincronización Google
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-steam-muted hover:text-white p-1 rounded cursor-pointer"
+            aria-label="Cerrar ventana"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-steam-muted hover:text-white rounded-lg cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Banner de sincronización multiplataforma */}
-        <div className="bg-steam-posBg/20 border border-steam-pos/35 rounded-lg p-3 flex items-start gap-2.5 text-xs">
-          <Cloud className="w-4 h-4 text-steam-pos shrink-0 mt-0.5" />
-          <p className="text-steam-text leading-relaxed">
-            Inicia sesión con tu misma cuenta de <strong className="text-white">Google</strong> en tu celular (Android / iOS), navegador o app <strong className="text-white">.EXE de Windows</strong> para mantener tus pestañas e historial actualizados en tiempo real en todos tus dispositivos.
-          </p>
-        </div>
-
-        {/* Android & iOS */}
-        <div className="bg-[#101822] border border-steam-blue/25 rounded-lg p-3.5 space-y-2.5 text-xs">
-          <div className="font-bold text-steam-blue flex items-center gap-1.5">
-            <Smartphone className="w-4 h-4" /> App en Android e iPhone / iPad (iOS)
+        {/* URL Pública Compartida */}
+        <div className="bg-[#101822] border border-white/10 rounded-lg p-3 space-y-1.5 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-steam-muted font-medium">
+              Servidor oficial configurado en APK, iOS y .EXE
+            </span>
+            <span className="text-steam-pos font-bold whitespace-nowrap">
+              com.cisteks.studioanalysis
+            </span>
           </div>
-
-          {isInstalled ? (
-            <div className="flex items-center gap-2 text-steam-pos font-semibold bg-steam-posBg/25 border border-steam-pos/30 rounded px-3 py-2">
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>¡Ya estás ejecutando la App instalada!</span>
-            </div>
-          ) : (
-            <>
-              {isInstallable && (
-                <button
-                  type="button"
-                  onClick={install}
-                  className="btn-steam-green w-full py-2.5 px-3 rounded font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Instalar App en este dispositivo</span>
-                </button>
-              )}
-              <div className="space-y-1.5 text-steam-muted leading-relaxed">
-                <p>
-                  <strong className="text-white">Android (Chrome):</strong> Toca{' '}
-                  <span className="text-white font-semibold">
-                    Menú (⋮) → Instalar aplicación
-                  </span>{' '}
-                  (o "Agregar a pantalla principal"). Tendrá su propio ícono y funcionará offline.
-                </p>
-                <p>
-                  <strong className="text-white">iOS (Safari):</strong> Abre esta página en{' '}
-                  <span className="text-white font-semibold">Safari</span>, toca{' '}
-                  <span className="text-steam-blue font-semibold">Compartir (↑)</span> y elige{' '}
-                  <span className="text-steam-pos font-semibold">Agregar a inicio</span>.
-                </p>
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Windows .EXE y Escritorio */}
-        <div className="bg-[#101822] border border-white/10 rounded-lg p-3.5 space-y-2.5 text-xs">
-          <div className="font-bold text-steam-pos flex items-center gap-1.5">
-            <Monitor className="w-4 h-4" /> En Windows (.EXE / App de Escritorio)
-          </div>
-          <p className="text-steam-muted leading-relaxed">
-            <strong className="text-white">Opción Rápida (Sin instalar Node.js):</strong> En Chrome/Edge pulsa{' '}
-            <span className="text-white font-semibold">
-              Menú (⋮) → Enviar / Guardar y compartir → Instalar Cisteks Studio Analysis
-            </span>{' '}
-            o descarga el lanzador directo para abrirlo en ventana propia.
-          </p>
-          <p className="text-steam-muted leading-relaxed">
-            <strong className="text-white">Crear archivo .EXE independiente (Nativefier):</strong> Con Node.js en Windows, ejecuta:
-          </p>
           <div className="flex items-center gap-2">
-            <pre className="flex-1 bg-steam-topbar border border-steam-cardLight rounded p-2 text-[11px] text-steam-blue overflow-x-auto select-all">
-              {nativefierCmd}
-            </pre>
+            <code className="flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all">
+              {sharedAppUrl}
+            </code>
             <button
               type="button"
-              onClick={() => onCopyCommand(nativefierCmd)}
-              title="Copiar comando"
-              className="p-2 rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer"
+              onClick={() => onCopyCommand(sharedAppUrl)}
+              title="Copiar URL oficial"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer"
             >
               <Copy className="w-3.5 h-3.5" />
             </button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-            <button
-              type="button"
-              onClick={onDownloadExeScript}
-              className="btn-steam-blue py-2.5 px-2.5 rounded font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1 shadow cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>Creador .EXE (.bat)</span>
-            </button>
-            <button
-              type="button"
-              onClick={onDownloadWindowsLauncher}
-              className="btn-steam-green py-2.5 px-2.5 rounded font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1 shadow cursor-pointer"
-            >
-              <Monitor className="w-3.5 h-3.5 shrink-0" />
-              <span>App Directa (.cmd)</span>
-            </button>
-            <button
-              type="button"
-              onClick={onDownloadStandaloneHtml}
-              className="py-2.5 px-2.5 rounded bg-steam-card hover:bg-steam-cardLight text-white font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1 border border-white/15 transition cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 text-steam-pos shrink-0" />
-              <span>HTML Offline</span>
-            </button>
+        </div>
+
+        {/* Selector de Plataforma */}
+        <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#101822] border border-white/10 rounded-lg">
+          <button
+            type="button"
+            onClick={() => setActivePlatformTab('mobile')}
+            className={`min-h-[44px] px-3 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap ${
+              activePlatformTab === 'mobile'
+                ? 'bg-steam-blue text-steam-topbar shadow'
+                : 'text-steam-muted hover:text-white'
+            }`}
+          >
+            <Smartphone className="w-4 h-4 shrink-0" />
+            <span>Android (APK) e iOS</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActivePlatformTab('windows')}
+            className={`min-h-[44px] px-3 py-2 rounded-md text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer whitespace-nowrap ${
+              activePlatformTab === 'windows'
+                ? 'bg-steam-pos text-steam-topbar shadow'
+                : 'text-steam-muted hover:text-white'
+            }`}
+          >
+            <Monitor className="w-4 h-4 shrink-0" />
+            <span>Windows (.EXE Electron)</span>
+          </button>
+        </div>
+
+        {activePlatformTab === 'mobile' ? (
+          <div className="space-y-3 text-xs">
+            {/* Opción 1: Instalación inmediata PWA */}
+            <div className="bg-[#101822] border border-steam-blue/25 rounded-lg p-3.5 space-y-2.5">
+              <div className="font-bold text-white flex items-center justify-between gap-2">
+                <span>1. Instalación rápida en tu celular (PWA)</span>
+                <span className="text-[11px] font-medium text-steam-pos">
+                  Listo para usar hoy
+                </span>
+              </div>
+
+              {isInstalled ? (
+                <div className="flex items-center gap-2 text-steam-pos font-semibold bg-steam-posBg/25 border border-steam-pos/30 rounded px-3 py-2.5">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Ya estás ejecutando la App instalada.</span>
+                </div>
+              ) : (
+                <>
+                  {isInstallable && (
+                    <button
+                      type="button"
+                      onClick={install}
+                      className="btn-steam-green w-full min-h-[44px] py-2.5 px-4 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+                    >
+                      <Download className="w-4 h-4 shrink-0" />
+                      <span>Instalar App ahora</span>
+                    </button>
+                  )}
+                  <div className="space-y-1 text-steam-muted leading-relaxed">
+                    <p>
+                      <strong className="text-white">Android (Chrome):</strong>{' '}
+                      Menú (⋮) → Instalar aplicación.
+                    </p>
+                    <p>
+                      <strong className="text-white">iOS (Safari):</strong>{' '}
+                      Compartir (↑) → Agregar a pantalla de inicio.
+                    </p>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* Opción 2: Proyecto Nativo Capacitor APK e iOS */}
+            <div className="bg-[#101822] border border-white/10 rounded-lg p-3.5 space-y-2.5">
+              <div className="font-bold text-white">
+                2. Compilar APK (Android Studio) e iOS (Xcode)
+              </div>
+              <p className="text-steam-muted leading-relaxed">
+                Descarga el paquete Capacitor ya configurado con íconos v1.0,
+                pantalla offline y la URL oficial para compilar el `.apk` en
+                Android Studio o archivar en Xcode para iPhone/iPad.
+              </p>
+
+              <button
+                type="button"
+                onClick={onDownloadCapacitorKit}
+                className="btn-steam-blue w-full min-h-[44px] py-2.5 px-4 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>Descargar Kit APK + iOS (.zip)</span>
+              </button>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <div className="flex items-center gap-1.5">
+                  <code className="flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate">
+                    {capSyncAndroidCmd}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => onCopyCommand(capSyncAndroidCmd)}
+                    title="Copiar comando Android"
+                    className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <code className="flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate">
+                    {capSyncIosCmd}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => onCopyCommand(capSyncIosCmd)}
+                    title="Copiar comando iOS"
+                    className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition cursor-pointer shrink-0"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
+        ) : (
+          <div className="space-y-3 text-xs">
+            {/* Proyecto Electron .EXE */}
+            <div className="bg-[#101822] border border-steam-pos/30 rounded-lg p-3.5 space-y-2.5">
+              <div className="font-bold text-white flex items-center justify-between gap-2">
+                <span>1. Proyecto Electron Completo (.EXE NSIS + Portable)</span>
+                <span className="text-[11px] font-medium text-steam-pos">
+                  Con ícono v1.0
+                </span>
+              </div>
+              <p className="text-steam-muted leading-relaxed">
+                Descarga el proyecto Electron listo para Windows: descomprime el
+                ZIP y haz doble clic en{' '}
+                <strong className="text-white">COMPILAR_EXE_WINDOWS.bat</strong>{' '}
+                (o ejecuta el comando inferior) para generar el instalador y el
+                `.exe` portable.
+              </p>
+
+              <button
+                type="button"
+                onClick={onDownloadWindowsExeKit}
+                className="btn-steam-green w-full min-h-[44px] py-2.5 px-4 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>Descargar Kit Electron .EXE (.zip)</span>
+              </button>
+
+              <div className="flex items-center gap-2">
+                <code className="flex-1 bg-steam-topbar border border-white/10 rounded px-2.5 py-2 text-[11px] text-steam-blue truncate select-all">
+                  {electronBuildCmd}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => onCopyCommand(electronBuildCmd)}
+                  title="Copiar comando Electron"
+                  className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded bg-steam-cardLight hover:bg-steam-blue text-white hover:text-steam-topbar transition shrink-0 cursor-pointer"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Lanzador directo y respaldo HTML */}
+            <div className="bg-[#101822] border border-white/10 rounded-lg p-3.5 space-y-2.5">
+              <div className="font-bold text-white">
+                2. Acceso directo inmediato sin compilar
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={onDownloadWindowsLauncher}
+                  className="btn-steam-blue min-h-[44px] py-2.5 px-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer whitespace-nowrap"
+                >
+                  <Monitor className="w-4 h-4 shrink-0" />
+                  <span>App Directa (.cmd)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onDownloadStandaloneHtml}
+                  className="min-h-[44px] py-2.5 px-3 rounded-lg bg-steam-card hover:bg-steam-cardLight text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition cursor-pointer whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4 text-steam-pos shrink-0" />
+                  <span>Resumen Offline (.html)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="bg-steam-posBg/15 border border-steam-pos/30 rounded-lg p-3 flex items-start gap-2.5 text-xs">
+          <Cloud className="w-4 h-4 text-steam-pos shrink-0 mt-0.5" />
+          <p className="text-steam-text leading-relaxed">
+            Inicia sesión con tu cuenta <strong className="text-white">Google</strong> en APK, iOS o Windows .EXE para mantener sincronizadas tus reseñas, pestañas y perfiles comunitarios.
+          </p>
         </div>
       </div>
     </div>

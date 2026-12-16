@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cisteks Studio Analysis</string>
+    <string name="title_activity_main">Cisteks Studio Analysis</string>
+    <string name="package_name">com.cisteks.studioanalysis</string>
+    <string name="custom_url_scheme">com.cisteks.studioanalysis</string>
+</resources>

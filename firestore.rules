@@ -257,7 +257,7 @@ service cloud.firestore {
 
     // Perfiles Compartidos de Obras / Lugares / Webs (Sin PII)
     match /workProfiles/{profileId} {
-      allow get: if isValidId(profileId) && resource.data.isPublished == true;
+      allow get: if isValidId(profileId) && (resource == null || resource.data.isPublished == true);
       allow list: if resource.data.isPublished == true;
       allow create: if isValidId(profileId)
         && isVerifiedUser()
@@ -285,7 +285,7 @@ service cloud.firestore {
 
     // Servidor Comunitario Público (Sin PII, validado por autor)
     match /communityReviews/{postId} {
-      allow get: if isValidId(postId) && resource.data.isPublished == true;
+      allow get: if isValidId(postId) && (resource == null || resource.data.isPublished == true);
       allow list: if resource.data.isPublished == true;
       allow create: if isValidId(postId)
         && isVerifiedUser()

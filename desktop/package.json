@@ -1,0 +1,51 @@
+{
+  "name": "cisteks-studio-analysis-desktop",
+  "productName": "Cisteks Studio Analysis",
+  "version": "1.0.0",
+  "description": "Aplicación de escritorio Windows para Cisteks Studio Analysis v1.0",
+  "main": "main.cjs",
+  "author": "Cisteks Studio",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.cisteks.studioanalysis",
+    "productName": "Cisteks Studio Analysis",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "offline.html",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cisteks Studio Analysis"
+    }
+  }
+}

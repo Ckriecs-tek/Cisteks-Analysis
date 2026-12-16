@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+android/.gradle/
+android/app/build/
+ios/App/Pods/
+desktop/node_modules/
+desktop/dist/

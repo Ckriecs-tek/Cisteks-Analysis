@@ -3,6 +3,7 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import {fileURLToPath} from 'url';
+import zlib from 'zlib';
 import {GoogleGenAI} from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -253,6 +254,155 @@ Máximo 5 resultados relevantes.
     } catch (error) {
       const formatted = formatGeminiError(error);
       res.status(formatted.status).json({error: formatted.message});
+    }
+  });
+
+  const CRC_TABLE = (() => {
+    const table = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) {
+        c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      }
+      table[i] = c >>> 0;
+    }
+    return table;
+  })();
+
+  const crc32 = (buf: Buffer): number => {
+    let crc = 0xffffffff;
+    for (let i = 0; i < buf.length; i++) {
+      crc = CRC_TABLE[(crc ^ buf[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  };
+
+  const buildZipBuffer = (entries: Array<{name: string; data: Buffer}>): Buffer => {
+    const localParts: Buffer[] = [];
+    const centralParts: Buffer[] = [];
+    let offset = 0;
+
+    for (const entry of entries) {
+      const nameBuf = Buffer.from(entry.name.replace(/\\/g, '/'), 'utf8');
+      const rawData = entry.data;
+      const compressed = zlib.deflateRawSync(rawData);
+      const crc = crc32(rawData);
+
+      const localHeader = Buffer.alloc(30);
+      localHeader.writeUInt32LE(0x04034b50, 0);
+      localHeader.writeUInt16LE(20, 4);
+      localHeader.writeUInt16LE(0x0800, 6);
+      localHeader.writeUInt16LE(8, 8);
+      localHeader.writeUInt16LE(0, 10);
+      localHeader.writeUInt16LE(0, 12);
+      localHeader.writeUInt32LE(crc, 14);
+      localHeader.writeUInt32LE(compressed.length, 18);
+      localHeader.writeUInt32LE(rawData.length, 22);
+      localHeader.writeUInt16LE(nameBuf.length, 26);
+      localHeader.writeUInt16LE(0, 28);
+
+      localParts.push(localHeader, nameBuf, compressed);
+
+      const centralHeader = Buffer.alloc(46);
+      centralHeader.writeUInt32LE(0x02014b50, 0);
+      centralHeader.writeUInt16LE(20, 4);
+      centralHeader.writeUInt16LE(20, 6);
+      centralHeader.writeUInt16LE(0x0800, 8);
+      centralHeader.writeUInt16LE(8, 10);
+      centralHeader.writeUInt16LE(0, 12);
+      centralHeader.writeUInt16LE(0, 14);
+      centralHeader.writeUInt32LE(crc, 16);
+      centralHeader.writeUInt32LE(compressed.length, 20);
+      centralHeader.writeUInt32LE(rawData.length, 24);
+      centralHeader.writeUInt16LE(nameBuf.length, 28);
+      centralHeader.writeUInt16LE(0, 30);
+      centralHeader.writeUInt16LE(0, 32);
+      centralHeader.writeUInt16LE(0, 34);
+      centralHeader.writeUInt16LE(0, 36);
+      centralHeader.writeUInt32LE(0, 38);
+      centralHeader.writeUInt32LE(offset, 42);
+
+      centralParts.push(centralHeader, nameBuf);
+      offset += localHeader.length + nameBuf.length + compressed.length;
+    }
+
+    const centralDirSize = centralParts.reduce((acc, b) => acc + b.length, 0);
+    const eocd = Buffer.alloc(22);
+    eocd.writeUInt32LE(0x06054b50, 0);
+    eocd.writeUInt16LE(0, 4);
+    eocd.writeUInt16LE(0, 6);
+    eocd.writeUInt16LE(entries.length, 8);
+    eocd.writeUInt16LE(entries.length, 10);
+    eocd.writeUInt32LE(centralDirSize, 12);
+    eocd.writeUInt32LE(offset, 16);
+    eocd.writeUInt16LE(0, 20);
+
+    return Buffer.concat([...localParts, ...centralParts, eocd]);
+  };
+
+  const collectFiles = (
+    absDir: string,
+    zipPrefix: string,
+    out: Array<{name: string; data: Buffer}>,
+  ) => {
+    if (!fs.existsSync(absDir)) return;
+    const skip = new Set(['node_modules', '.git', '.gradle', 'build', 'dist', 'Pods']);
+    for (const item of fs.readdirSync(absDir, {withFileTypes: true})) {
+      if (skip.has(item.name)) continue;
+      const fullPath = path.join(absDir, item.name);
+      const relZip = `${zipPrefix}/${item.name}`.replace(/^\/+/, '');
+      if (item.isDirectory()) {
+        collectFiles(fullPath, relZip, out);
+      } else if (item.isFile()) {
+        out.push({name: relZip, data: fs.readFileSync(fullPath)});
+      }
+    }
+  };
+
+  app.get('/api/download-kit/:target', (req, res) => {
+    const target = req.params.target;
+    if (target !== 'windows' && target !== 'capacitor') {
+      res.status(400).json({error: 'Invalid release kit target'});
+      return;
+    }
+
+    try {
+      const entries: Array<{name: string; data: Buffer}> = [];
+      if (target === 'windows') {
+        collectFiles(path.resolve(__dirname, 'desktop'), 'Cisteks-Studio-Analysis-Windows-EXE-v1.0', entries);
+      } else {
+        const rootPrefix = 'Cisteks-Studio-Analysis-Capacitor-v1.0';
+        for (const singleFile of ['capacitor.config.json', 'package.json']) {
+          const fp = path.resolve(__dirname, singleFile);
+          if (fs.existsSync(fp)) {
+            entries.push({name: `${rootPrefix}/${singleFile}`, data: fs.readFileSync(fp)});
+          }
+        }
+        const offlineFp = path.resolve(__dirname, 'public', 'offline.html');
+        if (fs.existsSync(offlineFp)) {
+          entries.push({name: `${rootPrefix}/dist/offline.html`, data: fs.readFileSync(offlineFp)});
+        }
+        collectFiles(path.resolve(__dirname, 'android'), `${rootPrefix}/android`, entries);
+        collectFiles(path.resolve(__dirname, 'ios'), `${rootPrefix}/ios`, entries);
+      }
+
+      if (entries.length === 0) {
+        res.status(404).json({error: 'Release kit files not found'});
+        return;
+      }
+
+      const zipBuf = buildZipBuffer(entries);
+      const filename =
+        target === 'windows'
+          ? 'Cisteks-Studio-Analysis-Windows-EXE-v1.0.zip'
+          : 'Cisteks-Studio-Analysis-Capacitor-APK-iOS-v1.0.zip';
+
+      res.setHeader('Content-Type', 'application/zip');
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      res.send(zipBuf);
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : 'Failed to build kit archive';
+      res.status(500).json({error: msg});
     }
   });
 
